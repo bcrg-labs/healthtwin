@@ -1,0 +1,57 @@
+[meta]
+version = 1
+altered_day = "middle"
+verifier = "healthtwin.protocol.packet_v2.verify"
+copies = 5
+page_note = "Expected by construction: the verifier's unit tests already cover alterations of these kinds. This check repeats them on the packet of this run."
+
+[[copy]]
+id = "forged_round"
+title = "One bit flipped in the signature of a drand round"
+alteration = "In the record of the altered day, bit 0 of byte 20 of round_signature is flipped. Nothing else changes."
+attack = "A made-up random number. Whoever could choose the randomness of a day could choose the dither of that day."
+attack_id = ""
+protocol = "docs/protocol.md, rule R10: every round carries the signature of the pinned beacon chain."
+rules = ["R10"]
+names_day = true
+
+[[copy]]
+id = "round_of_the_day_before"
+title = "The round of the day before used again"
+alteration = "In the record of the altered day, round and round_signature are replaced by those of the audit day before. The signature is the true one of that earlier round."
+attack = "A1: declared data shaped after the dither is known. A round that was already public when the data of the day were declared gives the dither away in advance."
+attack_id = "A1"
+protocol = "docs/protocol.md, rule R2 (the rounds increase from day to day; it closes A1), rule R7 (the receipt and the cut-off statement name the round of their day) and rule R11 (the proof of a day verifies for that day's round)."
+rules = ["R2", "R7", "R11"]
+names_day = true
+
+[[copy]]
+id = "withheld_day"
+title = "The heart rate message of one day removed"
+alteration = "In the record of the altered day, shared_received is set to false and shared_seq to null: the packet now says that the shared heart rate was not sent on that day."
+attack = "A4: withholding the shared value on chosen days."
+attack_id = "A4"
+protocol = "docs/protocol.md, rule R5: the shared field was sent on every day; one missing day voids the packet. Rule R7 breaks with it, because the cut-off statement of that day was signed for a value that did arrive."
+rules = ["R5", "R7"]
+names_day = true
+
+[[copy]]
+id = "edited_score"
+title = "The score of one day raised by 1"
+alteration = "The output of the altered day (outputs at its day number) is increased by 1.0. Nothing else changes."
+attack = "An output edited after the fact, so that the score seems to follow the dither."
+attack_id = ""
+protocol = "docs/protocol.md, rule R7: receipts and statements verify and match the data and outputs; it closes edited declared data or outputs."
+rules = ["R7"]
+names_day = true
+
+[[copy]]
+id = "small_order_key"
+title = "A public key of small order registered"
+alteration = "vrf_public_key is replaced by the encoding of the identity point of the curve, and commitment is computed again for that key with the design, the budget and the filter value of the packet. No day is altered. The verifier stops at the key, so nothing else of this copy is examined."
+attack = "A1 again: a public key of small order makes the output of the function the same for every round, so its holder knows every innovation before the audit starts."
+attack_id = "A1"
+protocol = "docs/protocol.md, 'Why the public key is validated (R8)'."
+rules = ["R8"]
+names_day = false
+message = "small order"

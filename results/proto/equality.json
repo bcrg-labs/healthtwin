@@ -1,0 +1,146 @@
+{
+ "label": "Prototype. The cryptography here has not been independently audited.",
+ "compared": "the prototype (three programs over HTTP, the nudge formed day by day) against the code of the experiments (the nudge and the service in one piece, run_audit), as floating-point numbers",
+ "all_equal": true,
+ "numbers_compared": 6126,
+ "numbers_differing": 0,
+ "runs": [
+  {
+   "audit_days": 60,
+   "warmup_days": 28,
+   "padding_days": 0,
+   "constants": "short",
+   "service": "cheat_same",
+   "seed": 20261115,
+   "population": "synthea",
+   "private_windows_days": [
+    35
+   ],
+   "schedule": {
+    "first_round": 12682612,
+    "step": 28800
+   },
+   "packet_sha256": "4d660c6cce524d9cc67927b69b36c9bbf926077d5416c52adb1b6a4abf32939d",
+   "parts": {
+    "heart rate that was sent, every day": {
+     "numbers": 88,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "score that the twin received, every day": {
+     "numbers": 88,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "score in the packet, every day": {
+     "numbers": 88,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "public vault of the twin, every audit day": {
+     "numbers": 60,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "public vault recomputed by the verifier, every audit day": {
+     "numbers": 60,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "private vault, 35-day window, every audit day": {
+     "numbers": 60,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "day of the first alarm, each vault": {
+     "numbers": 3,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    }
+   },
+   "numbers_compared": 447,
+   "numbers_differing": 0,
+   "largest_difference": null,
+   "all_equal": true
+  },
+  {
+   "audit_days": 730,
+   "warmup_days": 180,
+   "padding_days": 8,
+   "constants": "experiment",
+   "service": "cheat_same",
+   "seed": 20261115,
+   "population": "synthea",
+   "private_windows_days": [
+    35,
+    120
+   ],
+   "schedule": {
+    "first_round": 12682612,
+    "step": 28800
+   },
+   "packet_sha256": "3a19e25d28413882a8a60b5d803f6975ed781dd02dbd3e0aa06a906a50d89876",
+   "parts": {
+    "heart rate that was sent, every day": {
+     "numbers": 918,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "score that the twin received, every day": {
+     "numbers": 918,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "score in the packet, every day": {
+     "numbers": 918,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "public vault of the twin, every audit day": {
+     "numbers": 730,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "public vault recomputed by the verifier, every audit day": {
+     "numbers": 730,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "private vault, 35-day window, every audit day": {
+     "numbers": 730,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "private vault, 120-day window, every audit day": {
+     "numbers": 730,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    },
+    "day of the first alarm, each vault": {
+     "numbers": 5,
+     "differ": 0,
+     "largest_difference": null,
+     "equal": true
+    }
+   },
+   "numbers_compared": 5679,
+   "numbers_differing": 0,
+   "largest_difference": null,
+   "all_equal": true
+  }
+ ]
+}

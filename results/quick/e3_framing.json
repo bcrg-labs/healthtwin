@@ -1,0 +1,1036 @@
+{
+ "package_profile": {
+  "experiment": "E3 framing",
+  "setup": {
+   "seed": 20261115,
+   "n_persons": 60,
+   "audit_days": 730,
+   "warmup_days": 180,
+   "alpha": 0.05,
+   "design": "twolayer",
+   "budget_bpm2": 0.5,
+   "population": "synthea",
+   "audit_dates": [
+    "2024-01-02",
+    "2025-12-31"
+   ],
+   "clip_bpm": 3,
+   "prf_mapping": "u52",
+   "private_primary_window": 120,
+   "horizons": [
+    365,
+    730
+   ]
+  },
+  "attacks": {
+   "A0_control|public": {
+    "by_365d": 0.0333,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private_k35": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|public": {
+    "by_365d": 0.1833,
+    "by_730d": 0.4833,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private_k35": {
+    "by_365d": 0.0167,
+    "by_730d": 0.05,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|public": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private_k35": {
+    "by_365d": 0.0,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|public": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private_k35": {
+    "by_365d": 0.0333,
+    "by_730d": 0.05,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private_k120": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private_two_window": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|public": {
+    "by_365d": 0.2167,
+    "by_730d": 0.65,
+    "median_day": 634,
+    "n": 60
+   },
+   "A3_no_cutoff|private_k35": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|private_k120": {
+    "by_365d": 0.0333,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|private": {
+    "by_365d": 0.0333,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|private_two_window": {
+    "by_365d": 0.0167,
+    "by_730d": 0.05,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|public": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private_k35": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|public": {
+    "by_365d": 0.8167,
+    "by_730d": 1.0,
+    "median_day": 204,
+    "n": 60
+   },
+   "A4_pair_all_days|private_k35": {
+    "by_365d": 0.0667,
+    "by_730d": 0.1,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|private_k120": {
+    "by_365d": 0.0167,
+    "by_730d": 0.1,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|private": {
+    "by_365d": 0.0167,
+    "by_730d": 0.1,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|private_two_window": {
+    "by_365d": 0.05,
+    "by_730d": 0.1167,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_skip_missing_days|public": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0833,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_sealed|public": {
+    "by_365d": 0.2667,
+    "by_730d": 0.6167,
+    "median_day": 559,
+    "n": 60
+   },
+   "A5_key_sealed|private_k35": {
+    "by_365d": 0.4,
+    "by_730d": 0.8,
+    "median_day": 414,
+    "n": 60
+   },
+   "A5_key_sealed|private_k120": {
+    "by_365d": 0.4333,
+    "by_730d": 0.8167,
+    "median_day": 390,
+    "n": 60
+   },
+   "A5_key_sealed|private": {
+    "by_365d": 0.4333,
+    "by_730d": 0.8167,
+    "median_day": 390,
+    "n": 60
+   },
+   "A5_key_sealed|private_two_window": {
+    "by_365d": 0.3333,
+    "by_730d": 0.7833,
+    "median_day": 432,
+    "n": 60
+   },
+   "A5_key_leaked|public": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private_k35": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|public": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private_k35": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   }
+  },
+  "notes": {
+   "A1_naive_timing|mean_abs_sleep_change_min": 2.5,
+   "A2_tier_mimic|mean_abs_step_change": 36.0,
+   "A2_tier_mimic|frac_days_nudged": 0.142,
+   "A3_no_cutoff|frac_days_walk": 0.0467,
+   "A3_with_cutoff|frac_days_walk": 0.0467,
+   "A4_pair_all_days|frac_days_withheld": 0.308,
+   "A4_pair_all_days|share_of_persons_with_a_withheld_day": 1.0,
+   "A2_tier_mimic|mean_abs_step_change_on_nudged_days": 253.0,
+   "steps_sd": 2678.0
+  },
+  "feedback_check_under_attack": {
+   "A0_control|check_k35": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0,
+    "private_convictions_flagged_first": null,
+    "private_k35_convicted_among_not_flagged": 0.0169,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A0_control|check_k120": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0,
+    "private_convictions_flagged_first": null,
+    "private_k35_convicted_among_not_flagged": 0.0169,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A2_tier_mimic|check_k35": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0339,
+    "private_convictions_flagged_first": 0.0,
+    "private_k35_convicted_among_not_flagged": 0.0339,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A2_tier_mimic|check_k120": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0339,
+    "private_convictions_flagged_first": 0.0,
+    "private_k35_convicted_among_not_flagged": 0.0339,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A2_sleep_mimic|check_k35": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0339,
+    "private_convictions_flagged_first": 0.0,
+    "private_k35_convicted_among_not_flagged": 0.0508,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A2_sleep_mimic|check_k120": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0339,
+    "private_convictions_flagged_first": 0.0,
+    "private_k35_convicted_among_not_flagged": 0.0508,
+    "private_k35_convictions_flagged_first": 0.0
+   }
+  }
+ },
+ "table": [
+  {
+   "attack": "A0 honest accuser (control)",
+   "naive": "-",
+   "rule": "-",
+   "sealed_public": 0.0333,
+   "sealed_private": 0.0,
+   "outcome": "within the guarantee"
+  },
+  {
+   "attack": "A1 declares after seeing the dither",
+   "naive": 0.4833,
+   "rule": "R2",
+   "sealed_public": 0.0,
+   "sealed_private": 0.0,
+   "outcome": "packet invalid: declared data must precede the beacon"
+  },
+  {
+   "attack": "A2 mimics yesterday through insurer tiers",
+   "naive": "-",
+   "rule": "none",
+   "sealed_public": 0.0167,
+   "sealed_private": 0.0333,
+   "outcome": "public tier unaffected; private tier framed (not provable to third parties)"
+  },
+  {
+   "attack": "A2-sleep mimics yesterday through a sleep badge",
+   "naive": "-",
+   "rule": "none",
+   "sealed_public": 0.0167,
+   "sealed_private": 0.0333,
+   "outcome": "public tier unaffected; private tier slightly framed"
+  },
+  {
+   "attack": "A3 input after the beacon (evening walk)",
+   "naive": 0.65,
+   "rule": "R4",
+   "sealed_public": 0.0167,
+   "sealed_private": 0.0,
+   "outcome": "closed by the input cut-off statement"
+  },
+  {
+   "attack": "A4 withholds the field on chosen days",
+   "naive": 1.0,
+   "rule": "R5",
+   "sealed_public": 0.0,
+   "sealed_private": 0.0,
+   "outcome": "packet invalid; merely skipping the days still convicts 0.083"
+  }
+ ],
+ "reference_profile": {
+  "experiment": "E3 framing",
+  "setup": {
+   "seed": 20261115,
+   "n_persons": 60,
+   "audit_days": 730,
+   "warmup_days": 180,
+   "alpha": 0.05,
+   "design": "twolayer",
+   "budget_bpm2": 0.5,
+   "population": "reference",
+   "audit_dates": null,
+   "clip_bpm": null,
+   "prf_mapping": "ref56",
+   "private_primary_window": 120,
+   "horizons": [
+    365,
+    730
+   ]
+  },
+  "attacks": {
+   "A0_control|public": {
+    "by_365d": 0.0333,
+    "by_730d": 0.05,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private_k35": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A0_control|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|public": {
+    "by_365d": 0.1833,
+    "by_730d": 0.3833,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private_k35": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A1_naive_timing|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|public": {
+    "by_365d": 0.0333,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private_k35": {
+    "by_365d": 0.0333,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private_k120": {
+    "by_365d": 0.05,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private": {
+    "by_365d": 0.05,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_tier_mimic|private_two_window": {
+    "by_365d": 0.0333,
+    "by_730d": 0.05,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|public": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private_k35": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A2_sleep_mimic|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|public": {
+    "by_365d": 0.4833,
+    "by_730d": 0.8333,
+    "median_day": 386,
+    "n": 60
+   },
+   "A3_no_cutoff|private_k35": {
+    "by_365d": 0.0333,
+    "by_730d": 0.05,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|private_k120": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|private": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_no_cutoff|private_two_window": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|public": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private_k35": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A3_with_cutoff|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|public": {
+    "by_365d": 0.85,
+    "by_730d": 0.9833,
+    "median_day": 193,
+    "n": 60
+   },
+   "A4_pair_all_days|private_k35": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_pair_all_days|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0667,
+    "median_day": null,
+    "n": 60
+   },
+   "A4_skip_missing_days|public": {
+    "by_365d": 0.0667,
+    "by_730d": 0.1,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_sealed|public": {
+    "by_365d": 0.25,
+    "by_730d": 0.6833,
+    "median_day": 522,
+    "n": 60
+   },
+   "A5_key_sealed|private_k35": {
+    "by_365d": 0.4167,
+    "by_730d": 0.8,
+    "median_day": 434,
+    "n": 60
+   },
+   "A5_key_sealed|private_k120": {
+    "by_365d": 0.4,
+    "by_730d": 0.8833,
+    "median_day": 406,
+    "n": 60
+   },
+   "A5_key_sealed|private": {
+    "by_365d": 0.4,
+    "by_730d": 0.8833,
+    "median_day": 406,
+    "n": 60
+   },
+   "A5_key_sealed|private_two_window": {
+    "by_365d": 0.3667,
+    "by_730d": 0.8667,
+    "median_day": 420,
+    "n": 60
+   },
+   "A5_key_leaked|public": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private_k35": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private_k120": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "A5_key_leaked|private_two_window": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|public": {
+    "by_365d": 0.0167,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private_k35": {
+    "by_365d": 0.05,
+    "by_730d": 0.05,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private_k120": {
+    "by_365d": 0.0,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private": {
+    "by_365d": 0.0,
+    "by_730d": 0.0167,
+    "median_day": null,
+    "n": 60
+   },
+   "honest_insurer_control|private_two_window": {
+    "by_365d": 0.0333,
+    "by_730d": 0.0333,
+    "median_day": null,
+    "n": 60
+   }
+  },
+  "notes": {
+   "A1_naive_timing|mean_abs_sleep_change_min": 2.54,
+   "A2_tier_mimic|mean_abs_step_change": 38.1,
+   "A2_tier_mimic|frac_days_nudged": 0.151,
+   "A3_no_cutoff|frac_days_walk": 0.0619,
+   "A3_with_cutoff|frac_days_walk": 0.0619,
+   "A4_pair_all_days|frac_days_withheld": 0.308,
+   "A4_pair_all_days|share_of_persons_with_a_withheld_day": 1.0,
+   "A2_tier_mimic|mean_abs_step_change_on_nudged_days": 253.0,
+   "steps_sd": 2544.0
+  },
+  "feedback_check_under_attack": {
+   "A0_control|check_k35": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0,
+    "private_convictions_flagged_first": null,
+    "private_k35_convicted_among_not_flagged": 0.0,
+    "private_k35_convictions_flagged_first": null
+   },
+   "A0_control|check_k120": {
+    "flagged": 0.0,
+    "persons_not_flagged": 60,
+    "private_convicted_among_not_flagged": 0.0,
+    "private_convictions_flagged_first": null,
+    "private_k35_convicted_among_not_flagged": 0.0,
+    "private_k35_convictions_flagged_first": null
+   },
+   "A2_tier_mimic|check_k35": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0508,
+    "private_convictions_flagged_first": 0.25,
+    "private_k35_convicted_among_not_flagged": 0.0508,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A2_tier_mimic|check_k120": {
+    "flagged": 0.0,
+    "persons_not_flagged": 60,
+    "private_convicted_among_not_flagged": 0.0667,
+    "private_convictions_flagged_first": 0.0,
+    "private_k35_convicted_among_not_flagged": 0.0667,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A2_sleep_mimic|check_k35": {
+    "flagged": 0.0167,
+    "persons_not_flagged": 59,
+    "private_convicted_among_not_flagged": 0.0,
+    "private_convictions_flagged_first": null,
+    "private_k35_convicted_among_not_flagged": 0.0169,
+    "private_k35_convictions_flagged_first": 0.0
+   },
+   "A2_sleep_mimic|check_k120": {
+    "flagged": 0.0,
+    "persons_not_flagged": 60,
+    "private_convicted_among_not_flagged": 0.0,
+    "private_convictions_flagged_first": null,
+    "private_k35_convicted_among_not_flagged": 0.0167,
+    "private_k35_convictions_flagged_first": 0.0
+   }
+  }
+ },
+ "reference_comparison": {
+  "rows": {
+   "A0_control|public": {
+    "package": {
+     "by_365d": 0.0333,
+     "by_730d": 0.05,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0333,
+     "by_730d": 0.05,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A0_control|private_k35": {
+    "package": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A1_naive_timing|public": {
+    "package": {
+     "by_365d": 0.1833,
+     "by_730d": 0.3833,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.1833,
+     "by_730d": 0.3833,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A2_sleep_mimic|public": {
+    "package": {
+     "by_365d": 0.0167,
+     "by_730d": 0.0333,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0167,
+     "by_730d": 0.0333,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A2_sleep_mimic|private_k35": {
+    "package": {
+     "by_365d": 0.0167,
+     "by_730d": 0.0167,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0167,
+     "by_730d": 0.0167,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A3_no_cutoff|public": {
+    "package": {
+     "by_365d": 0.4833,
+     "by_730d": 0.8333,
+     "median_day": 386,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.4833,
+     "by_730d": 0.8333,
+     "median_day": 386,
+     "n": 60
+    },
+    "match": true
+   },
+   "A3_with_cutoff|public": {
+    "package": {
+     "by_365d": 0.0167,
+     "by_730d": 0.0333,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0167,
+     "by_730d": 0.0333,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A3_with_cutoff|private_k35": {
+    "package": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A4_pair_all_days|public": {
+    "package": {
+     "by_365d": 0.85,
+     "by_730d": 0.9833,
+     "median_day": 193,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.85,
+     "by_730d": 0.9833,
+     "median_day": 193,
+     "n": 60
+    },
+    "match": true
+   },
+   "A4_skip_missing_days|public": {
+    "package": {
+     "by_365d": 0.0667,
+     "by_730d": 0.1,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0667,
+     "by_730d": 0.1,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A2_tier_mimic|public": {
+    "package": {
+     "by_365d": 0.0333,
+     "by_730d": 0.0333,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0333,
+     "by_730d": 0.0333,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "A2_tier_mimic|private_k35": {
+    "package": {
+     "by_365d": 0.0333,
+     "by_730d": 0.0667,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.0333,
+     "by_730d": 0.0667,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   },
+   "honest_insurer_control|private_k35": {
+    "package": {
+     "by_365d": 0.05,
+     "by_730d": 0.05,
+     "median_day": null,
+     "n": 60
+    },
+    "reference": {
+     "by_365d": 0.05,
+     "by_730d": 0.05,
+     "median_day": null,
+     "n": 60
+    },
+    "match": true
+   }
+  },
+  "cells_compared": 13,
+  "all_match": true
+ }
+}

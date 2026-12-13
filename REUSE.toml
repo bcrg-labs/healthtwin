@@ -1,0 +1,63 @@
+version = 1
+
+[[annotations]]
+path = ["run.py", "experiments/*.py", "scripts/*.py", "scripts/*.sh", "scripts/git-hooks/pre-commit", "scripts/site_template.html", "src/**/*.py", "tests/*.py"]
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["Makefile", "pyproject.toml", "constraints.txt", "REUSE.toml", "CITATION.cff", ".env.example", ".gitignore", ".gitattributes", ".github/workflows/*.yml", "configs/claims.toml", "configs/quick.toml", "configs/reproduce.toml", "configs/synthea_map.toml", "configs/tamper.toml"]
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "reference/*.py"
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["README.md", "docs/decisions.md", "docs/e6_interface.md", "docs/for_reviewers.md", "docs/protocol.md", "docs/prototype.md"]
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "docs/prereg_e6.md"
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "results/**"
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "results/real/e4_real.json"
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+SPDX-FileComment = "Derived from PMData, which is licensed under CC BY 4.0: Thambawita, V., Hicks, S. A., Borgli, H., Stensland, H. K., Jha, D., Svensen, M. K., Pettersen, S.-A., Johansen, D., Johansen, H. D., Pettersen, S. D., Nordvang, S., Pedersen, S., Gjerdrum, A., Gronli, T.-M., Fredriksen, P. M., Eg, R., Hansen, K., Fagernes, S., Claudi, C., Biorn-Hansen, A., Nguyen, D. T. D., Kupka, T., Hammer, H. L., Jain, R., Riegler, M. A., and Halvorsen, P. PMData: A Sports Logging Dataset. Proceedings of the 11th ACM Multimedia Systems Conference (MMSys '20), 231 to 236. https://doi.org/10.1145/3339825.3394926 Changes made: daily values were derived from the Fitbit files and only summary statistics are kept; see data/real_sources.md."
+
+[[annotations]]
+path = ".zenodo.json"
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["figures/*.png", "figures/*.svg"]
+SPDX-FileCopyrightText = "2026 HealthTwin contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "data/drand/quicknet.json"
+SPDX-FileCopyrightText = "2026 HealthTwin contributors (selection and format)"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileComment = "The round numbers and signatures in this file are public outputs of the drand quicknet network, which is run by the League of Entropy. No rights are claimed in them. Ours are only the selection of the rounds and the format of the file; see data/drand/SOURCE.md."
+
+[[annotations]]
+path = ["fonts/Inter-400.woff2", "fonts/Inter-500.woff2", "fonts/Inter-600.woff2", "fonts/Inter-OFL.txt"]
+SPDX-FileCopyrightText = "2016 The Inter Project Authors (https://github.com/rsms/inter)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["fonts/SpaceGrotesk-500-700.woff2", "fonts/SpaceGrotesk-OFL.txt"]
+SPDX-FileCopyrightText = "2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)"
+SPDX-License-Identifier = "OFL-1.1"

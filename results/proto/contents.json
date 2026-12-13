@@ -1,0 +1,36 @@
+{
+ "label": "Prototype. The cryptography here has not been independently audited.",
+ "packet_fields": [
+  "budget",
+  "chain_hash",
+  "close_seq",
+  "commitment",
+  "days",
+  "declared",
+  "design",
+  "label",
+  "matched_unit_var",
+  "outputs",
+  "params",
+  "proofs_released_on_day",
+  "public",
+  "registration",
+  "service_public_key",
+  "version",
+  "vrf_public_key"
+ ],
+ "every_field_is_listed_once": true,
+ "series_of_numbers_in_the_packet": 15,
+ "numbers_in_those_series": 1044,
+ "absent": {
+  "true_heart_rate": true,
+  "sent_heart_rate": true,
+  "nudge": true
+ },
+ "found": [],
+ "nothing_of_the_record_is_in_the_packet": true,
+ "derived_from_the_heart_rate": [
+  "matched_unit_var"
+ ],
+ "committed_filter_value": 1.3549039037417503
+}

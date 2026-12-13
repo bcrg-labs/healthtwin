@@ -1,0 +1,92 @@
+{
+ "experiment": "negative control: the sent value in the prediction of the score",
+ "setup": {
+  "seed": 20261115,
+  "n_persons": 60,
+  "audit_days": 730,
+  "warmup_days": 180,
+  "population": "synthea",
+  "audit_dates": [
+   "2024-01-02",
+   "2025-12-31"
+  ],
+  "design": "twolayer",
+  "budget_bpm2": 0.5,
+  "kinds": [
+   "cheat_same",
+   "cheat_mean28"
+  ],
+  "rho2": 0.5,
+  "service_seed": 4,
+  "private_window": 120,
+  "horizons": [
+   365,
+   730
+  ],
+  "alpha": 0.05,
+  "bound": 0.1063
+ },
+ "cells": {
+  "cheat_same|true_value|private": {
+   "by_365d": 0.4333,
+   "by_730d": 0.8167,
+   "median_day": 390,
+   "n": 60
+  },
+  "cheat_mean28|true_value|private": {
+   "by_365d": 0.0833,
+   "by_730d": 0.3333,
+   "median_day": null,
+   "n": 60
+  },
+  "cheat_same|sent_value|private": {
+   "by_365d": 0.0,
+   "by_730d": 0.0167,
+   "median_day": null,
+   "n": 60
+  },
+  "cheat_mean28|sent_value|private": {
+   "by_365d": 0.0333,
+   "by_730d": 0.0333,
+   "median_day": null,
+   "n": 60
+  }
+ },
+ "mean_daily_multiplier": {
+  "cheat_same|true_value|private": {
+   "mean": 1.019984,
+   "se": 0.001235,
+   "n": 60
+  },
+  "cheat_mean28|true_value|private": {
+   "mean": 1.0075,
+   "se": 0.000928,
+   "n": 60
+  },
+  "cheat_same|sent_value|private": {
+   "mean": 0.999822,
+   "se": 0.000497,
+   "n": 60
+  },
+  "cheat_mean28|sent_value|private": {
+   "mean": 1.000206,
+   "se": 0.000363,
+   "n": 60
+  }
+ },
+ "verdict": {
+  "horizon": "by_730d",
+  "bound": 0.1063,
+  "services": {
+   "cheat_same": {
+    "share": 0.0167,
+    "within_bound": true
+   },
+   "cheat_mean28": {
+    "share": 0.0333,
+    "within_bound": true
+   }
+  },
+  "all_within_bound": true
+ }
+}

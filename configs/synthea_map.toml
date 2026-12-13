@@ -1,0 +1,117 @@
+[cohort]
+adult_on = 2021-01-01
+min_age_years = 18
+alive_through = 2025-12-31
+
+[calendar]
+audit_end = 2025-12-31
+events_from = 2015-01-01
+
+[not_used.heart_rate]
+loinc = "8867-4"
+reason = "Synthea's heart rate observations carry no person-specific information (ICC 0.0045 across 728 adults; values are uniform on 60 to 100 per minute; consecutive measurements of a person are uncorrelated). They were not used. The baseline resting heart rate is a seeded draw instead."
+
+[not_used.atrial_fibrillation]
+codes = ["49436004"]
+reason = "Too few persons (7 in the cohort) to model an effect."
+
+[not_used.obesity_diagnosis]
+codes = ["162864005", "408512008"]
+reason = "The diagnosis record never closes in this batch: 54% of the cohort carry it while 25% have a current BMI of 30 or more. The BMI measurement is used instead."
+
+[not_used.labetalol]
+reason = "Present in the batch (6 prescriptions) but not in the design's beta-blocker list; not counted."
+
+[base_rhr]
+mean_bpm = 62.0
+sd_bpm = 6.0
+lo_bpm = 45.0
+hi_bpm = 85.0
+status = "assumption"
+basis = "Same law as the reference simulation, so that results stay comparable."
+
+[base_rhr.female]
+shift_bpm = 3.0
+status = "assumption"
+basis = "Women have a somewhat higher resting heart rate than men on average; the size is assumed."
+source = "unverified"
+
+[base_rhr.age]
+slope_bpm_per_decade = -0.5
+reference_age_years = 45.0
+status = "assumption"
+basis = "A small decline of resting heart rate with adult age; direction and size are assumed."
+source = "unverified"
+
+[steps.age]
+slope_steps_per_decade = -400.0
+from_age_years = 40.0
+status = "assumption"
+basis = "Older adults walk less on average; the size is assumed."
+source = "unverified"
+
+[beta_blocker]
+ingredients = ["metoprolol", "atenolol", "bisoprolol", "carvedilol", "propranolol"]
+rhr_shift_bpm = -8.0
+status = "assumption"
+basis = "Beta blockers lower the resting heart rate; -8 bpm is the design value. In this batch nobody stops, so the shift stays on."
+source = "unverified"
+
+[conditions.hypertension]
+codes = ["59621000"]
+rhr_shift_bpm = 3.0
+status = "assumption"
+basis = "Design value: essential hypertension goes with a slightly higher resting heart rate."
+source = "unverified"
+
+[conditions.copd]
+codes = ["87433001", "185086009"]
+rhr_shift_bpm = 3.0
+illness_rate_multiplier = 1.5
+status = "assumption"
+basis = "Design: higher resting heart rate and more frequent illness episodes; both sizes are assumed."
+source = "unverified"
+
+[conditions.asthma]
+codes = ["195967001", "233678006"]
+rhr_shift_bpm = 3.0
+illness_rate_multiplier = 1.5
+status = "assumption"
+basis = "Treated like COPD, as in the design table; sizes are assumed."
+source = "unverified"
+
+[conditions.depression]
+codes = ["36923009", "370143000"]
+sleep_sd_multiplier = 1.4
+status = "assumption"
+basis = "Design: more variable sleep. The night-to-night spread is multiplied; the size is assumed."
+source = "unverified"
+
+[obesity]
+bmi_loinc = "39156-5"
+bmi_threshold = 30.0
+steps_shift = -1000.0
+status = "assumption"
+basis = "BMI is person-specific in this batch (ICC 0.95 over the 5 years before the warm-up). Fewer steps with obesity is the design mapping; the size is assumed."
+source = "unverified"
+
+[illness]
+total_rate_per_year = 2.43
+min_days = 3
+max_days = 10
+infection_reasons = [
+    "Viral sinusitis (disorder)",
+    "Acute viral pharyngitis (disorder)",
+    "Acute bronchitis (disorder)",
+    "Sinusitis (disorder)",
+    "Acute bacterial sinusitis (disorder)",
+    "Otitis media (disorder)",
+    "Acute infective cystitis (disorder)",
+]
+status = "assumption"
+basis = "Synthea records about 0.25 infection visits per person-year; most minor illness never reaches a clinic. Seeded background episodes fill the gap up to the reference rate, so the heart-rate spectrum stays comparable with the reference."
+
+[weather]
+shared_between_persons = false
+status = "assumption"
+basis = "The weather anomaly is drawn per person, as in the reference. A weather series shared by everyone would correlate the persons and change the crowd test; that is left for the crowd experiment."

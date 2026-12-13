@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints.txt
+      - name: Install
+        run: python -m pip install -c constraints.txt -e ".[dev]"
+      - name: Test suite
+        run: make test PY=python
+      - name: Page tests in headless Chrome
+        run: make test-page PY=python
+      - name: Quick experiments (60 persons, 2 years)
+        run: make quick PY=python
+      - name: Compare quick results with the committed ones
+        run: git diff --stat -- results/quick || true
+
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints.txt
+      - name: The one command (quick profile)
+        run: python run.py --no-open --strict
+      - name: Verdicts of the run
+        if: always()
+        run: python scripts/run_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the page
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: healthtwin-page
+          path: |
+            site/
+            configs/claims.toml
+            configs/tamper.toml
+          retention-days: 90

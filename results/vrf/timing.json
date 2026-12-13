@@ -1,0 +1,9 @@
+{
+ "note": "measured on one machine; not reproducible from a seed",
+ "evaluations": 300,
+ "prove_ms_per_person_day": 3.18,
+ "verify_ms_per_person_day": 3.63,
+ "one_process_minutes_for_728_persons_5_years": 70.7,
+ "python": "3.11.9",
+ "machine": "Darwin arm64"
+}

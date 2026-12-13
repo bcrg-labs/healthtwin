@@ -1,0 +1,83 @@
+[sim]
+seed = 20261115
+n_persons = 400
+audit_days = 1825
+horizons = [365, 730, 1825]
+
+[package]
+n_persons = 728
+
+[e1]
+budget_bpm2 = 0.5
+designs = ["twolayer", "white", "matched"]
+service_seed = 1
+display_seed = 2
+passive_seed = 3
+
+[e2]
+budgets_bpm2 = [0.25, 0.5, 1.0]
+designs = ["twolayer", "white", "matched"]
+kinds = ["cheat_same", "cheat_lag1", "cheat_mean7", "cheat_mean28", "cheat_insurer"]
+weak_budget_bpm2 = 0.5
+weak_kinds = ["cheat_same", "cheat_mean28"]
+rho2_weak = 0.1
+service_seed = 4
+weak_seed = 5
+
+[feedback]
+design = "twolayer"
+budget_bpm2 = 0.5
+display_seed = 2
+
+[[feedback.levels]]
+name = "1 reference"
+tip_bpm = 2.0
+react_prob = 0.7
+step_drop = 2500.0
+
+[[feedback.levels]]
+name = "2 stronger"
+tip_bpm = 2.0
+react_prob = 0.85
+step_drop = 3500.0
+
+[[feedback.levels]]
+name = "3 always reacts"
+tip_bpm = 2.0
+react_prob = 1.0
+step_drop = 4500.0
+
+[[feedback.levels]]
+name = "4 large drop"
+tip_bpm = 2.0
+react_prob = 1.0
+step_drop = 6000.0
+
+[[feedback.levels]]
+name = "5 stays home"
+tip_bpm = 2.0
+react_prob = 1.0
+step_drop = 8000.0
+
+[[feedback.levels]]
+name = "6 stays home, more tips"
+tip_bpm = 1.0
+react_prob = 1.0
+step_drop = 8000.0
+
+[e3]
+design = "twolayer"
+budget_bpm2 = 0.5
+
+[e5]
+design = "twolayer"
+budget_bpm2 = 0.5
+group_sizes = [5, 10, 20, 50]
+kinds = ["honest_coach", "cheat_same", "cheat_insurer", "cheat_lag1", "cheat_mean28"]
+service_seed = 6
+
+[negative_control]
+design = "twolayer"
+budget_bpm2 = 0.5
+kinds = ["cheat_same", "cheat_mean28"]
+service_seed = 4

@@ -1,0 +1,97 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "HealthTwin: Verifiable Personal Digital Twin Assistant for Next Generation Health Systems"
+abstract: >-
+  HealthTwin is a person-side audit of whether a service uses a health field that the
+  person's digital twin shares with it.
+
+  The twin adds a small, sealed, keyed dither to the resting heart rate it sends. An
+  anytime-valid e-process then tests whether the service's daily outputs move with that
+  dither. Validity comes from the randomness the twin itself draws, not from a model of
+  the person or of the service.
+authors:
+  - family-names: "Özcan"
+    given-names: "Abdullah Veli"
+    affiliation: "Edinburgh Napier University, School of Computing, Engineering and the Built Environment"
+  - family-names: "Canberk"
+    given-names: "Berk"
+    affiliation: "Edinburgh Napier University, School of Computing, Engineering and the Built Environment"
+  - family-names: "Buchanan"
+    given-names: "William J."
+    affiliation: "Edinburgh Napier University, School of Computing, Engineering and the Built Environment"
+  - family-names: "Cakir"
+    given-names: "Lal Verda"
+    affiliation: "Edinburgh Napier University, School of Computing, Engineering and the Built Environment"
+version: "0.3.0"
+license: Apache-2.0
+repository-code: "https://github.com/bcrg-labs/healthtwin"
+keywords:
+  - "privacy"
+  - "purpose limitation"
+  - "digital health twin"
+  - "wearable data"
+  - "anytime-valid inference"
+  - "e-values"
+  - "dither"
+  - "verifiable randomness"
+  - "audit"
+references:
+  - type: conference-paper
+    title: "PMData: A Sports Logging Dataset"
+    collection-title: "Proceedings of the 11th ACM Multimedia Systems Conference (MMSys '20)"
+    year: 2020
+    doi: 10.1145/3339825.3394926
+    authors:
+      - family-names: "Thambawita"
+        given-names: "V."
+      - family-names: "Hicks"
+        given-names: "S. A."
+      - family-names: "Borgli"
+        given-names: "H."
+      - family-names: "Stensland"
+        given-names: "H. K."
+      - family-names: "Jha"
+        given-names: "D."
+      - family-names: "Svensen"
+        given-names: "M. K."
+      - family-names: "Pettersen"
+        given-names: "S.-A."
+      - family-names: "Johansen"
+        given-names: "D."
+      - family-names: "Johansen"
+        given-names: "H. D."
+      - family-names: "Pettersen"
+        given-names: "S. D."
+      - family-names: "Nordvang"
+        given-names: "S."
+      - family-names: "Pedersen"
+        given-names: "S."
+      - family-names: "Gjerdrum"
+        given-names: "A."
+      - family-names: "Gronli"
+        given-names: "T.-M."
+      - family-names: "Fredriksen"
+        given-names: "P. M."
+      - family-names: "Eg"
+        given-names: "R."
+      - family-names: "Hansen"
+        given-names: "K."
+      - family-names: "Fagernes"
+        given-names: "S."
+      - family-names: "Claudi"
+        given-names: "C."
+      - family-names: "Biorn-Hansen"
+        given-names: "A."
+      - family-names: "Nguyen"
+        given-names: "D. T. D."
+      - family-names: "Kupka"
+        given-names: "T."
+      - family-names: "Hammer"
+        given-names: "H. L."
+      - family-names: "Jain"
+        given-names: "R."
+      - family-names: "Riegler"
+        given-names: "M. A."
+      - family-names: "Halvorsen"
+        given-names: "P."

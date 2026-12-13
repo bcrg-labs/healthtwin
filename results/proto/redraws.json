@@ -1,0 +1,390 @@
+{
+ "experiment": "prototype: one person, one key",
+ "label": "Prototype. The cryptography here has not been independently audited.",
+ "setup": {
+  "seed": 20261115,
+  "audit_days": 730,
+  "service": "cheat_same",
+  "service_seed": 4,
+  "design": "twolayer",
+  "budget_bpm2": 0.5,
+  "population_persons": 300,
+  "hmac_redraws": 400,
+  "hmac_redraw_seed": 99,
+  "vrf_redraws": 200,
+  "vrf_redraw_seed": 123,
+  "note": "seeds were fixed before the results were seen and are not to be changed afterwards"
+ },
+ "constants": {
+  "short": {
+   "warmup_days": 28,
+   "private_windows_days": [
+    35
+   ],
+   "population": {
+    "n_persons": 300,
+    "innovations": "keyed hash, simulated beacon",
+    "tiers": {
+     "public": {
+      "alarm_share": 0.77,
+      "median_e": 144.61364352283758,
+      "share_below_0_1": 0.0033,
+      "share_below_1": 0.0633
+     },
+     "private_k35": {
+      "alarm_share": 0.7133,
+      "median_e": 397.7881017389178,
+      "share_below_0_1": 0.0667,
+      "share_below_1": 0.1267
+     }
+    }
+   },
+   "seeded_run": {
+    "innovations": "VRF, real drand rounds",
+    "public_e": 224.0831795045176,
+    "public_alarm_day": 419,
+    "along_the_audit": {
+     "audit_day": [
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      360,
+      390,
+      420,
+      450,
+      480,
+      510,
+      540,
+      570,
+      600,
+      630,
+      660,
+      690,
+      720,
+      730
+     ],
+     "public_e": [
+      0.6013980689112791,
+      0.5113698035068152,
+      0.6257898075411663,
+      0.7392928476675814,
+      1.6387054838079604,
+      1.5571482751062118,
+      2.0470594900426073,
+      1.6452181377568065,
+      3.0726882423230033,
+      3.9151277377142817,
+      6.198808198954899,
+      6.397977209627279,
+      8.058031073482592,
+      22.508690769763227,
+      16.195871584258043,
+      17.522531090436235,
+      52.856878852810866,
+      66.16834155701547,
+      78.90243987096166,
+      453.74704244074053,
+      612.1688301278195,
+      509.1758625632649,
+      245.60910126105244,
+      251.81545906642253,
+      224.0831795045176
+     ],
+     "private_e_k35": [
+      1.0,
+      0.625238832588205,
+      0.005453917222919581,
+      0.016039952738550297,
+      0.006325195830910457,
+      0.010790107166737178,
+      0.013823354638706787,
+      0.010977487351405898,
+      0.015913666500095153,
+      0.017624694247719355,
+      0.03526788051331121,
+      0.043962988493771955,
+      0.03939302507308116,
+      0.053939394980040495,
+      0.06754837983640939,
+      0.08074279908397107,
+      0.11135661564958355,
+      0.24365766068437325,
+      0.5633012370068579,
+      0.49966543163826543,
+      0.6910043215860517,
+      1.1257997760384395,
+      1.5195121689946265,
+      0.592843666648525,
+      0.5344948193326353
+     ]
+    },
+    "private_e_k35": 0.5344948193326353,
+    "private_alarm_day_k35": null,
+    "private_k35_lowest": {
+     "e": 0.003995765362369855,
+     "audit_day": 144,
+     "growth_from_lowest_to_last": 133.7653167441321
+    },
+    "dither_against_service_noise": {
+     "use_coefficient_b": 0.2118,
+     "correlation": -0.0214,
+     "in_standard_deviations": -0.58,
+     "sum_of_b_times_shift_squared": 90.4,
+     "sum_of_shift_times_noise": -9.6,
+     "share_of_the_use_term_cancelled": 0.106
+    }
+   },
+   "key_drawn_again_keyed_hash": {
+    "redraws": 400,
+    "innovations": "keyed hash, simulated beacon",
+    "tiers": {
+     "public": {
+      "alarm_share": 0.665,
+      "median_e": 42.757206971032666,
+      "share_below_0_1": 0.0025,
+      "share_below_1": 0.07,
+      "share_at_or_below_the_seeded_run": 0.72
+     },
+     "private_k35": {
+      "alarm_share": 0.2475,
+      "median_e": 0.8002066411931221,
+      "share_below_0_1": 0.3075,
+      "share_below_1": 0.5225,
+      "share_at_or_below_the_seeded_run": 0.455
+     }
+    }
+   }
+  },
+  "experiment": {
+   "warmup_days": 180,
+   "private_windows_days": [
+    35,
+    120
+   ],
+   "population": {
+    "n_persons": 300,
+    "innovations": "keyed hash, simulated beacon",
+    "tiers": {
+     "public": {
+      "alarm_share": 0.6567,
+      "median_e": 33.522793669752986,
+      "share_below_0_1": 0.0,
+      "share_below_1": 0.1133
+     },
+     "private_k35": {
+      "alarm_share": 0.86,
+      "median_e": 462.93168381029886,
+      "share_below_0_1": 0.0067,
+      "share_below_1": 0.0367
+     },
+     "private_k120": {
+      "alarm_share": 0.8967,
+      "median_e": 783.1462121452976,
+      "share_below_0_1": 0.0,
+      "share_below_1": 0.0233
+     }
+    }
+   },
+   "seeded_run": {
+    "innovations": "VRF, real drand rounds",
+    "public_e": 0.5537371453710928,
+    "public_alarm_day": null,
+    "along_the_audit": {
+     "audit_day": [
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      360,
+      390,
+      420,
+      450,
+      480,
+      510,
+      540,
+      570,
+      600,
+      630,
+      660,
+      690,
+      720,
+      730
+     ],
+     "public_e": [
+      0.5881318845768833,
+      0.4504474645684153,
+      0.4007253706025144,
+      0.35151127942588795,
+      0.4778746374650705,
+      0.3974809496099188,
+      0.3396828646633119,
+      0.2951263251973625,
+      0.3832834346465492,
+      0.6178435606007335,
+      0.5093795874603931,
+      0.7852281593264332,
+      0.5719766471023018,
+      0.6296777695775851,
+      1.0461760724402784,
+      1.434130885954449,
+      1.2633297519623015,
+      1.1235655128019473,
+      1.190922549164129,
+      0.9981806970578923,
+      1.3506185509254656,
+      0.8837518665795571,
+      1.0687214395930675,
+      0.4629548724293338,
+      0.5537371453710928
+     ],
+     "private_e_k35": [
+      1.0,
+      0.8197752299886587,
+      0.37343985910535976,
+      0.20674124500760052,
+      0.1501623512091321,
+      0.2167096433867237,
+      0.25225104639343154,
+      0.19245732157577833,
+      0.3150507129769029,
+      0.6723811918842519,
+      0.7269190271180331,
+      0.45519525759143675,
+      0.44777152992555885,
+      0.9215308501963886,
+      0.4672744044707073,
+      0.5149392783095196,
+      0.4111690296705841,
+      0.5916417427984556,
+      0.5240471204096083,
+      0.7834361619619804,
+      1.3198322601347956,
+      1.0049148842083284,
+      1.2476904750235744,
+      1.9435832490099567,
+      1.832805060934769
+     ],
+     "private_e_k120": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.6939049651308039,
+      0.2190596463166109,
+      0.2550778785830351,
+      0.21989993087683515,
+      0.3646876843920709,
+      0.3423227404753966,
+      0.4132937958709855,
+      0.5981050423339977,
+      0.8001385087592098,
+      1.0167513652154403,
+      0.8895193988524293,
+      0.6790293195008557,
+      0.8278737249309184,
+      0.6025535760925298,
+      0.7901225341308414,
+      0.8780848411874815,
+      1.0656598739230585,
+      0.9375599578614114,
+      1.420189076737162,
+      1.486528399031351,
+      1.6667026290825984
+     ]
+    },
+    "private_e_k35": 1.832805060934769,
+    "private_alarm_day_k35": null,
+    "private_k35_lowest": {
+     "e": 0.11390832647414667,
+     "audit_day": 222,
+     "growth_from_lowest_to_last": 16.09017635204002
+    },
+    "private_e_k120": 1.6667026290825984,
+    "private_alarm_day_k120": null,
+    "private_k120_lowest": {
+     "e": 0.1781875626894312,
+     "audit_day": 235,
+     "growth_from_lowest_to_last": 9.353641768968734
+    },
+    "dither_against_service_noise": {
+     "use_coefficient_b": 0.192,
+     "correlation": -0.0658,
+     "in_standard_deviations": -1.78,
+     "sum_of_b_times_shift_squared": 78.1,
+     "sum_of_shift_times_noise": -29.3,
+     "share_of_the_use_term_cancelled": 0.375
+    }
+   },
+   "key_drawn_again_keyed_hash": {
+    "redraws": 400,
+    "innovations": "keyed hash, simulated beacon",
+    "tiers": {
+     "public": {
+      "alarm_share": 0.6375,
+      "median_e": 23.055567690181704,
+      "share_below_0_1": 0.0,
+      "share_below_1": 0.085,
+      "share_at_or_below_the_seeded_run": 0.035
+     },
+     "private_k35": {
+      "alarm_share": 0.8275,
+      "median_e": 161.8963156846075,
+      "share_below_0_1": 0.0025,
+      "share_below_1": 0.0175,
+      "share_at_or_below_the_seeded_run": 0.0475
+     },
+     "private_k120": {
+      "alarm_share": 0.8575,
+      "median_e": 208.5178345195582,
+      "share_below_0_1": 0.0,
+      "share_below_1": 0.015,
+      "share_at_or_below_the_seeded_run": 0.0325
+     }
+    }
+   },
+   "key_drawn_again_vrf": {
+    "redraws": 200,
+    "innovations": "VRF, the same real drand rounds",
+    "first_key_is_the_seeded_run": true,
+    "tiers": {
+     "public": {
+      "alarm_share": 0.57,
+      "median_e": 15.674465059958129,
+      "share_below_0_1": 0.0,
+      "share_below_1": 0.115,
+      "share_at_or_below_the_seeded_run": 0.085
+     },
+     "private_k35": {
+      "alarm_share": 0.785,
+      "median_e": 141.6029100624506,
+      "share_below_0_1": 0.0,
+      "share_below_1": 0.03,
+      "share_at_or_below_the_seeded_run": 0.05
+     },
+     "private_k120": {
+      "alarm_share": 0.865,
+      "median_e": 315.8100361719955,
+      "share_below_0_1": 0.0,
+      "share_below_1": 0.02,
+      "share_at_or_below_the_seeded_run": 0.04
+     }
+    }
+   }
+  }
+ }
+}

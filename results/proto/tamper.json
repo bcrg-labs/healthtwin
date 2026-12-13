@@ -1,0 +1,190 @@
+{
+ "label": "Prototype. The cryptography here has not been independently audited.",
+ "definitions": "configs/tamper.toml",
+ "definitions_sha256": "0dd70ee598fa917cc6d499d220605a6f280f3d5dd31682f45cc665313e6afa43",
+ "packet_sha256": "4d660c6cce524d9cc67927b69b36c9bbf926077d5416c52adb1b6a4abf32939d",
+ "verifier": "healthtwin.protocol.packet_v2.verify",
+ "audit_days": 60,
+ "altered_day": {
+  "audit_day": 30,
+  "day_number": 57,
+  "rule": "floor(T / 2)"
+ },
+ "unaltered": {
+  "valid": true,
+  "e_value": 0.7691399455267524,
+  "violations": [],
+  "equals_healthtwin_verify": true
+ },
+ "unaltered_valid": true,
+ "copies": [
+  {
+   "id": "forged_round",
+   "title": "One bit flipped in the signature of a drand round",
+   "attack_id": "",
+   "attack": "A made-up random number. Whoever could choose the randomness of a day could choose the dither of that day.",
+   "alteration": "In the record of the altered day, bit 0 of byte 20 of round_signature is flipped. Nothing else changes.",
+   "protocol": "docs/protocol.md, rule R10: every round carries the signature of the pinned beacon chain.",
+   "changes": [
+    {
+     "field": "days[29].round_signature",
+     "before": "b156cd4fcfb7f566e159c34307b1ea692227259ecbf61a29f9bc9b5e449d7cc01c9576ffff2aeceae2dad2f2cf8f2ffa",
+     "after": "b156cd4fcfb7f566e159c34307b1ea692227259ecaf61a29f9bc9b5e449d7cc01c9576ffff2aeceae2dad2f2cf8f2ffa"
+    }
+   ],
+   "expected_rules": [
+    "R10"
+   ],
+   "refused": true,
+   "e_value": 0.0,
+   "rules": [
+    "R10"
+   ],
+   "violations": [
+    "R10 day 57: round 13546612 does not carry the signature of the beacon chain"
+   ],
+   "names_only_the_altered_day": true,
+   "as_specified": true
+  },
+  {
+   "id": "round_of_the_day_before",
+   "title": "The round of the day before used again",
+   "attack_id": "A1",
+   "attack": "A1: declared data shaped after the dither is known. A round that was already public when the data of the day were declared gives the dither away in advance.",
+   "alteration": "In the record of the altered day, round and round_signature are replaced by those of the audit day before. The signature is the true one of that earlier round.",
+   "protocol": "docs/protocol.md, rule R2 (the rounds increase from day to day; it closes A1), rule R7 (the receipt and the cut-off statement name the round of their day) and rule R11 (the proof of a day verifies for that day's round).",
+   "changes": [
+    {
+     "field": "days[29].round",
+     "before": 13546612,
+     "after": 13517812
+    },
+    {
+     "field": "days[29].round_signature",
+     "before": "b156cd4fcfb7f566e159c34307b1ea692227259ecbf61a29f9bc9b5e449d7cc01c9576ffff2aeceae2dad2f2cf8f2ffa",
+     "after": "b7dedd9a21ceaf1d5949175d0c85355aace1e31aca3a83cf8cf0f1b36e320f0196deff7db4a5181825c14451efaa1f04"
+    }
+   ],
+   "expected_rules": [
+    "R2",
+    "R7",
+    "R11"
+   ],
+   "refused": true,
+   "e_value": 0.0,
+   "rules": [
+    "R2",
+    "R7",
+    "R11"
+   ],
+   "violations": [
+    "R2 day 57: the beacon round does not follow the round of the day before",
+    "R7 day 57: the receipt does not verify for this round and these declared data",
+    "R7 day 57: the cut-off statement does not verify",
+    "R11 day 57: the proof does not verify for this round and the committed key"
+   ],
+   "names_only_the_altered_day": true,
+   "as_specified": true
+  },
+  {
+   "id": "withheld_day",
+   "title": "The heart rate message of one day removed",
+   "attack_id": "A4",
+   "attack": "A4: withholding the shared value on chosen days.",
+   "alteration": "In the record of the altered day, shared_received is set to false and shared_seq to null: the packet now says that the shared heart rate was not sent on that day.",
+   "protocol": "docs/protocol.md, rule R5: the shared field was sent on every day; one missing day voids the packet. Rule R7 breaks with it, because the cut-off statement of that day was signed for a value that did arrive.",
+   "changes": [
+    {
+     "field": "days[29].shared_received",
+     "before": true,
+     "after": false
+    },
+    {
+     "field": "days[29].shared_seq",
+     "before": 149,
+     "after": null
+    }
+   ],
+   "expected_rules": [
+    "R5",
+    "R7"
+   ],
+   "refused": true,
+   "e_value": 0.0,
+   "rules": [
+    "R5",
+    "R7"
+   ],
+   "violations": [
+    "R5 day 57: the shared field was not sent",
+    "R7 day 57: the cut-off statement does not verify"
+   ],
+   "names_only_the_altered_day": true,
+   "as_specified": true
+  },
+  {
+   "id": "edited_score",
+   "title": "The score of one day raised by 1",
+   "attack_id": "",
+   "attack": "An output edited after the fact, so that the score seems to follow the dither.",
+   "alteration": "The output of the altered day (outputs at its day number) is increased by 1.0. Nothing else changes.",
+   "protocol": "docs/protocol.md, rule R7: receipts and statements verify and match the data and outputs; it closes edited declared data or outputs.",
+   "changes": [
+    {
+     "field": "outputs[57]",
+     "before": -1.482747801467303,
+     "after": -0.482747801467303
+    }
+   ],
+   "expected_rules": [
+    "R7"
+   ],
+   "refused": true,
+   "e_value": 0.0,
+   "rules": [
+    "R7"
+   ],
+   "violations": [
+    "R7 day 57: the cut-off statement does not verify"
+   ],
+   "names_only_the_altered_day": true,
+   "as_specified": true
+  },
+  {
+   "id": "small_order_key",
+   "title": "A public key of small order registered",
+   "attack_id": "A1",
+   "attack": "A1 again: a public key of small order makes the output of the function the same for every round, so its holder knows every innovation before the audit starts.",
+   "alteration": "vrf_public_key is replaced by the encoding of the identity point of the curve, and commitment is computed again for that key with the design, the budget and the filter value of the packet. No day is altered. The verifier stops at the key, so nothing else of this copy is examined.",
+   "protocol": "docs/protocol.md, 'Why the public key is validated (R8)'.",
+   "changes": [
+    {
+     "field": "vrf_public_key",
+     "before": "2d6ae70b3b4197f3fa4b2665dfd86de672535ef767357ad654341b7e7e478530",
+     "after": "0100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "field": "commitment",
+     "before": "fba96869fe7eccb7bbac4d7005ef81a17fc299ba5744a171bfeffa3d9260f29b",
+     "after": "d1053208a662baa9669b373a8ffe07dfbca14d12eaef79525377465fac242c84"
+    }
+   ],
+   "expected_rules": [
+    "R8"
+   ],
+   "refused": true,
+   "e_value": 0.0,
+   "rules": [
+    "R8"
+   ],
+   "violations": [
+    "R8 the VRF public key is not valid (not a point, or of small order)"
+   ],
+   "names_only_the_altered_day": null,
+   "as_specified": true
+  }
+ ],
+ "refused": 5,
+ "refused_as_specified": 5,
+ "of": 5
+}

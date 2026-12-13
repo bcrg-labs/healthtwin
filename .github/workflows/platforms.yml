@@ -1,0 +1,42 @@
+name: Platforms
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints.txt
+      - name: The one command (quick profile)
+        run: python run.py --no-open --strict
+      - name: Verdicts of the run
+        if: always()
+        shell: bash
+        run: python scripts/run_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the page
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: healthtwin-page-${{ matrix.os }}
+          path: |
+            site/
+            configs/claims.toml
+            configs/tamper.toml
+          retention-days: 90

@@ -1,0 +1,144 @@
+{
+ "label": "Prototype. The cryptography here has not been independently audited.",
+ "verdict": {
+  "valid": true,
+  "violations": [],
+  "warnings": [],
+  "e_value": 0.7691399455267524,
+  "alarm": false,
+  "first_alarm": null,
+  "timings_ms": {
+   "signatures_ms": 11.01,
+   "beacon_rounds_ms": 9735.6,
+   "vrf_proofs_ms": 213.77,
+   "e_process_ms": 0.57,
+   "total_ms": 9972.94
+  }
+ },
+ "own_audit": {
+  "public_e": 0.7691399455267524,
+  "private_e": 1.1240307782687275,
+  "private_e_by_window": {
+   "35": 1.1240307782687275
+  },
+  "private_alarm_day_by_window": {
+   "35": null
+  },
+  "e_values_along_the_audit": {
+   "audit_day": [
+    30,
+    60
+   ],
+   "public_e": [
+    0.795947031432844,
+    0.7691399455267524
+   ],
+   "private_e_k35": [
+    1.0,
+    1.1240307782687275
+   ]
+  },
+  "private_window_days": 35,
+  "public_alarm_day": null,
+  "private_alarm_day": null,
+  "rms_dither_bpm": 0.785,
+  "share_of_days_changed": 0.517,
+  "largest_change_bpm": 2
+ },
+ "timings": {
+  "0 register the commitment": {
+   "n": 1,
+   "median_ms": 7.575,
+   "p95_ms": 7.575,
+   "total_ms": 7.6
+  },
+  "0 send the warm-up": {
+   "n": 1,
+   "median_ms": 0.775,
+   "p95_ms": 0.775,
+   "total_ms": 0.8
+  },
+  "2 beacon: get the round": {
+   "n": 61,
+   "median_ms": 0.002,
+   "p95_ms": 0.003,
+   "total_ms": 0.1
+  },
+  "2 beacon: verify the BLS signature": {
+   "n": 61,
+   "median_ms": 159.658,
+   "p95_ms": 162.185,
+   "total_ms": 10041.7
+  },
+  "1 declared data and signed receipt": {
+   "n": 60,
+   "median_ms": 0.59,
+   "p95_ms": 0.738,
+   "total_ms": 37.3
+  },
+  "3 trace: VRF proof": {
+   "n": 60,
+   "median_ms": 3.144,
+   "p95_ms": 3.441,
+   "total_ms": 189.1
+  },
+  "3 trace: dither": {
+   "n": 60,
+   "median_ms": 0.079,
+   "p95_ms": 0.099,
+   "total_ms": 4.2
+  },
+  "4 shared field, score and cut-off statement": {
+   "n": 60,
+   "median_ms": 1.02,
+   "p95_ms": 1.132,
+   "total_ms": 61.1
+  },
+  "whole day": {
+   "n": 60,
+   "median_ms": 164.524,
+   "p95_ms": 167.359,
+   "total_ms": 9914.4
+  },
+  "5 build the packet": {
+   "n": 1,
+   "median_ms": 1.888,
+   "p95_ms": 1.888,
+   "total_ms": 1.9
+  },
+  "5 auditor verifies the packet": {
+   "n": 1,
+   "median_ms": 9974.333,
+   "p95_ms": 9974.333,
+   "total_ms": 9974.3
+  }
+ },
+ "packet_bytes": 61027,
+ "rounds_from": "rounds file (replay of old rounds)",
+ "service": "cheat_same",
+ "audit_days": 60,
+ "warmup_days": 28,
+ "seed": 20261115,
+ "population": "synthea",
+ "constants": "short",
+ "padding_days": 0,
+ "private_windows_days": [
+  35
+ ],
+ "mode": "replay of the rounds file; nothing left this machine",
+ "schedule": {
+  "first_round": 12682612,
+  "step": 28800
+ },
+ "wall_clock_seconds": 21.6,
+ "processes": 3,
+ "transport": "HTTP on 127.0.0.1",
+ "verified_again_with_healthtwin_verify": {
+  "valid": true,
+  "e_value": 0.7691399455267524,
+  "equals_the_auditor": true,
+  "equals_the_twin": true
+ },
+ "machine": "Darwin arm64, Python 3.11.9",
+ "note": "times are measured on one machine and are not reproducible from a seed"
+}

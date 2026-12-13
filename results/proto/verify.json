@@ -1,0 +1,188 @@
+{
+ "label": "Prototype. The cryptography here has not been independently audited.",
+ "packet": {
+  "version": 2,
+  "design": "twolayer",
+  "budget": 0.5,
+  "audit_days": 60,
+  "warmup_days": 28
+ },
+ "valid": true,
+ "e_value": 0.7691399455267524,
+ "alarm": false,
+ "first_alarm": null,
+ "alarm_at": 20.0,
+ "violations": [],
+ "warnings": [],
+ "examined_to_the_end": true,
+ "log_e_public": [
+  -0.010656352388605725,
+  0.11609610020385763,
+  0.12233700827443827,
+  0.12946429854187613,
+  0.5300606042971823,
+  0.5634139071864974,
+  0.549861249010497,
+  -0.3239590168870654,
+  -0.33102694132780297,
+  -0.3335244897680396,
+  -0.38011062438341414,
+  -0.37200622056971316,
+  -0.2314115328875216,
+  -0.37504063993426984,
+  -0.4135966556618244,
+  -0.3280717326834521,
+  -0.44922729498831215,
+  -0.44050816790513364,
+  -0.3419140253002032,
+  -0.42944819892149805,
+  -0.4380248402272436,
+  -0.3375230654559761,
+  -0.3485191190718255,
+  -0.35574566993742446,
+  -0.2838325305144036,
+  -0.25849803192215637,
+  -0.2656514988073859,
+  -0.3770576614720631,
+  -0.2559401465170794,
+  -0.22822263877794147,
+  -0.4995515410486979,
+  -0.5042379648112543,
+  -0.5301707332221174,
+  -0.5465604528308625,
+  -0.5450637052824767,
+  -0.5835163636103805,
+  -0.6270085758790189,
+  -0.6031448658262083,
+  -0.6160863434589676,
+  -0.6003195348902948,
+  -0.6913099085748153,
+  -0.7127310848616341,
+  -0.8162321005524404,
+  -0.7893474712006792,
+  -0.7375356253572476,
+  -0.6872916439631412,
+  -0.6300075534167044,
+  -0.6617588593706265,
+  -0.8153885787788031,
+  -0.825401525577177,
+  -0.5432678547291424,
+  -0.3433072767740033,
+  -0.23866951765548505,
+  -0.3100822968635949,
+  -0.31683598545641933,
+  -0.31922049588409074,
+  -0.27648035506166313,
+  -0.33306916491947525,
+  -0.32769571658394214,
+  -0.26248234225362044
+ ],
+ "rules": [
+  {
+   "rule": "R1",
+   "kind": "validity",
+   "name": "Commitment first",
+   "closes": "choosing the key after seeing outputs",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R2",
+   "kind": "validity",
+   "name": "Declared data first, with a receipt",
+   "closes": "A1: declared data shaped after the day's randomness is known",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R3",
+   "kind": "validity",
+   "name": "Shared value after the round",
+   "closes": "randomness that is no longer fresh on the day it is used",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R4",
+   "kind": "validity",
+   "name": "Cut-off statement every day",
+   "closes": "A3: an input sent after the round, outside the receipted data",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R5",
+   "kind": "validity",
+   "name": "No missing day",
+   "closes": "A4: withholding the shared value on chosen days",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R6",
+   "kind": "validity",
+   "name": "Audit closed, no secret key opened",
+   "closes": "A5: a service that learns the key and uses the true value unseen",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R7",
+   "kind": "validity",
+   "name": "Signatures hold",
+   "closes": "declared data or outputs edited afterwards",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R8",
+   "kind": "validity",
+   "name": "Commitment opens to a valid key",
+   "closes": "a swapped key, design, budget or filter value; a key of small order",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R9",
+   "kind": "duty",
+   "name": "Proofs stay with the verifier until the close",
+   "closes": "A5b: a service that learns the randomness of past days and hides delayed use",
+   "status": "no breach recorded",
+   "violations": 0
+  },
+  {
+   "rule": "R10",
+   "kind": "validity",
+   "name": "Real beacon rounds",
+   "closes": "a made-up random number",
+   "status": "holds",
+   "violations": 0
+  },
+  {
+   "rule": "R11",
+   "kind": "validity",
+   "name": "Proofs verify",
+   "closes": "randomness that does not come from the committed key",
+   "status": "holds",
+   "violations": 0
+  }
+ ],
+ "rules_of_validity": {
+  "hold": 10,
+  "of": 10
+ },
+ "checked": {
+  "beacon_rounds": {
+   "verified": 60,
+   "of": 60
+  },
+  "signatures": {
+   "verified": 121,
+   "of": 121
+  },
+  "vrf_proofs": {
+   "verified": 60,
+   "of": 60
+  }
+ }
+}

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+set -u
+
+MAX_BYTES=$((5 * 1024 * 1024))
+HOME_PATH_RE='/Users/[A-Za-z0-9._-]'
+
+fail=0
+reject() {
+    printf 'pre-commit: REJECTED %s: %s\n' "$1" "$2" >&2
+    fail=1
+}
+
+while IFS= read -r -d '' f; do
+    case "$f" in
+        notes/*|*/notes/*) reject "$f" "is under notes/" ;;
+        cache/*|*/cache/*) reject "$f" "is under cache/" ;;
+        demo/*) reject "$f" "is under demo/" ;;
+        site/*) reject "$f" "is under site/" ;;
+        site-real/*) reject "$f" "is under site-real/" ;;
+    esac
+    case "$f" in
+        .env|*/.env) reject "$f" "is a .env file" ;;
+    esac
+    case "$f" in
+        .venv*/*|*/.venv*/*) reject "$f" "is under a .venv folder" ;;
+    esac
+
+    size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+    if [ "$size" -gt "$MAX_BYTES" ]; then
+        reject "$f" "is larger than 5 MB ($size bytes)"
+    fi
+
+    if git cat-file blob ":$f" 2>/dev/null | LC_ALL=C grep -a -q -E "$HOME_PATH_RE"; then
+        reject "$f" "contains a home-directory path"
+    fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if [ "$fail" -ne 0 ]; then
+    echo "pre-commit: commit rejected. Unstage or fix the files listed above." >&2
+    exit 1
+fi
+exit 0

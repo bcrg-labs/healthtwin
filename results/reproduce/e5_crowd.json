@@ -1,0 +1,444 @@
+{
+ "package_profile": {
+  "experiment": "E5 crowd",
+  "setup": {
+   "seed": 20261115,
+   "n_persons": 728,
+   "audit_days": 1825,
+   "warmup_days": 180,
+   "alpha": 0.05,
+   "design": "twolayer",
+   "budget_bpm2": 0.5,
+   "population": "synthea",
+   "audit_dates": [
+    "2021-01-02",
+    "2025-12-31"
+   ],
+   "group_sizes": [
+    5,
+    10,
+    20,
+    50
+   ],
+   "kinds": [
+    "honest_coach",
+    "cheat_same",
+    "cheat_insurer",
+    "cheat_lag1",
+    "cheat_mean28"
+   ],
+   "horizons": [
+    365,
+    730,
+    1825
+   ]
+  },
+  "crowd": {
+   "honest_coach|group5": {
+    "by_365d": 0.0138,
+    "by_730d": 0.0138,
+    "by_1825d": 0.0138,
+    "median_day": null,
+    "n": 145
+   },
+   "honest_coach|group10": {
+    "by_365d": 0.0278,
+    "by_730d": 0.0278,
+    "by_1825d": 0.0278,
+    "median_day": null,
+    "n": 72
+   },
+   "honest_coach|group20": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 36
+   },
+   "honest_coach|group50": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 14
+   },
+   "cheat_same|group5": {
+    "by_365d": 0.9655,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 132,
+    "n": 145
+   },
+   "cheat_same|group10": {
+    "by_365d": 0.9861,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 70,
+    "n": 72
+   },
+   "cheat_same|group20": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 43,
+    "n": 36
+   },
+   "cheat_same|group50": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 12,
+    "n": 14
+   },
+   "cheat_insurer|group5": {
+    "by_365d": 0.4,
+    "by_730d": 0.7034,
+    "by_1825d": 0.8483,
+    "median_day": 475,
+    "n": 145
+   },
+   "cheat_insurer|group10": {
+    "by_365d": 0.6667,
+    "by_730d": 0.8889,
+    "by_1825d": 0.9583,
+    "median_day": 241,
+    "n": 72
+   },
+   "cheat_insurer|group20": {
+    "by_365d": 0.8889,
+    "by_730d": 0.9722,
+    "by_1825d": 0.9722,
+    "median_day": 167,
+    "n": 36
+   },
+   "cheat_insurer|group50": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 85,
+    "n": 14
+   },
+   "cheat_lag1|group5": {
+    "by_365d": 0.0276,
+    "by_730d": 0.0276,
+    "by_1825d": 0.0276,
+    "median_day": null,
+    "n": 145
+   },
+   "cheat_lag1|group10": {
+    "by_365d": 0.0139,
+    "by_730d": 0.0139,
+    "by_1825d": 0.0139,
+    "median_day": null,
+    "n": 72
+   },
+   "cheat_lag1|group20": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 36
+   },
+   "cheat_lag1|group50": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 14
+   },
+   "cheat_mean28|group5": {
+    "by_365d": 0.0414,
+    "by_730d": 0.0414,
+    "by_1825d": 0.0414,
+    "median_day": null,
+    "n": 145
+   },
+   "cheat_mean28|group10": {
+    "by_365d": 0.0278,
+    "by_730d": 0.0278,
+    "by_1825d": 0.0278,
+    "median_day": null,
+    "n": 72
+   },
+   "cheat_mean28|group20": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 36
+   },
+   "cheat_mean28|group50": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 14
+   }
+  }
+ },
+ "reference_profile": {
+  "experiment": "E5 crowd",
+  "setup": {
+   "seed": 20261115,
+   "n_persons": 400,
+   "audit_days": 1825,
+   "warmup_days": 180,
+   "alpha": 0.05,
+   "design": "twolayer",
+   "budget_bpm2": 0.5,
+   "population": "reference",
+   "audit_dates": null,
+   "group_sizes": [
+    5,
+    10,
+    20,
+    50
+   ],
+   "kinds": [
+    "honest_coach",
+    "cheat_same",
+    "cheat_insurer",
+    "cheat_lag1",
+    "cheat_mean28"
+   ],
+   "horizons": [
+    365,
+    730,
+    1825
+   ]
+  },
+  "crowd": {
+   "honest_coach|group5": {
+    "by_365d": 0.0375,
+    "by_730d": 0.0375,
+    "by_1825d": 0.05,
+    "median_day": null,
+    "n": 80
+   },
+   "honest_coach|group10": {
+    "by_365d": 0.05,
+    "by_730d": 0.05,
+    "by_1825d": 0.05,
+    "median_day": null,
+    "n": 40
+   },
+   "honest_coach|group20": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 20
+   },
+   "honest_coach|group50": {
+    "by_365d": 0.125,
+    "by_730d": 0.125,
+    "by_1825d": 0.125,
+    "median_day": null,
+    "n": 8
+   },
+   "cheat_same|group5": {
+    "by_365d": 0.9625,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 136,
+    "n": 80
+   },
+   "cheat_same|group10": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 59,
+    "n": 40
+   },
+   "cheat_same|group20": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 30,
+    "n": 20
+   },
+   "cheat_same|group50": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 9,
+    "n": 8
+   },
+   "cheat_insurer|group5": {
+    "by_365d": 0.6,
+    "by_730d": 0.825,
+    "by_1825d": 0.975,
+    "median_day": 261,
+    "n": 80
+   },
+   "cheat_insurer|group10": {
+    "by_365d": 0.9,
+    "by_730d": 0.975,
+    "by_1825d": 1.0,
+    "median_day": 161,
+    "n": 40
+   },
+   "cheat_insurer|group20": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 76,
+    "n": 20
+   },
+   "cheat_insurer|group50": {
+    "by_365d": 1.0,
+    "by_730d": 1.0,
+    "by_1825d": 1.0,
+    "median_day": 36,
+    "n": 8
+   },
+   "cheat_lag1|group5": {
+    "by_365d": 0.075,
+    "by_730d": 0.0875,
+    "by_1825d": 0.0875,
+    "median_day": null,
+    "n": 80
+   },
+   "cheat_lag1|group10": {
+    "by_365d": 0.075,
+    "by_730d": 0.075,
+    "by_1825d": 0.075,
+    "median_day": null,
+    "n": 40
+   },
+   "cheat_lag1|group20": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 20
+   },
+   "cheat_lag1|group50": {
+    "by_365d": 0.125,
+    "by_730d": 0.125,
+    "by_1825d": 0.125,
+    "median_day": null,
+    "n": 8
+   },
+   "cheat_mean28|group5": {
+    "by_365d": 0.05,
+    "by_730d": 0.05,
+    "by_1825d": 0.05,
+    "median_day": null,
+    "n": 80
+   },
+   "cheat_mean28|group10": {
+    "by_365d": 0.025,
+    "by_730d": 0.025,
+    "by_1825d": 0.025,
+    "median_day": null,
+    "n": 40
+   },
+   "cheat_mean28|group20": {
+    "by_365d": 0.0,
+    "by_730d": 0.0,
+    "by_1825d": 0.0,
+    "median_day": null,
+    "n": 20
+   },
+   "cheat_mean28|group50": {
+    "by_365d": 0.125,
+    "by_730d": 0.125,
+    "by_1825d": 0.125,
+    "median_day": null,
+    "n": 8
+   }
+  }
+ },
+ "reference_comparison": {
+  "rows": {
+   "honest_coach": {
+    "package": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "by_1825d": 0.0,
+     "median_day": null,
+     "n": 20
+    },
+    "reference": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "by_1825d": 0.0,
+     "median_day": null,
+     "n": 20
+    },
+    "match": true
+   },
+   "cheat_same": {
+    "package": {
+     "by_365d": 1.0,
+     "by_730d": 1.0,
+     "by_1825d": 1.0,
+     "median_day": 30,
+     "n": 20
+    },
+    "reference": {
+     "by_365d": 1.0,
+     "by_730d": 1.0,
+     "by_1825d": 1.0,
+     "median_day": 30,
+     "n": 20
+    },
+    "match": true
+   },
+   "cheat_insurer": {
+    "package": {
+     "by_365d": 1.0,
+     "by_730d": 1.0,
+     "by_1825d": 1.0,
+     "median_day": 76,
+     "n": 20
+    },
+    "reference": {
+     "by_365d": 1.0,
+     "by_730d": 1.0,
+     "by_1825d": 1.0,
+     "median_day": 76,
+     "n": 20
+    },
+    "match": true
+   },
+   "cheat_lag1": {
+    "package": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "by_1825d": 0.0,
+     "median_day": null,
+     "n": 20
+    },
+    "reference": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "by_1825d": 0.0,
+     "median_day": null,
+     "n": 20
+    },
+    "match": true
+   },
+   "cheat_mean28": {
+    "package": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "by_1825d": 0.0,
+     "median_day": null,
+     "n": 20
+    },
+    "reference": {
+     "by_365d": 0.0,
+     "by_730d": 0.0,
+     "by_1825d": 0.0,
+     "median_day": null,
+     "n": 20
+    },
+    "match": true
+   }
+  },
+  "cells_compared": 5,
+  "all_match": true
+ }
+}

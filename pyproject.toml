@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthtwin"
+version = "0.3.0"
+description = "HealthTwin: Verifiable Personal Digital Twin Assistant for Next Generation Health Systems. A person-side audit of whether a service uses a shared health field, by sealed keyed dither and an anytime-valid e-process."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "cryptography>=42",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+healthtwin = "healthtwin.cli:main"
+
+[project.optional-dependencies]
+proto = ["py-ecc>=8,<9"]
+dev = ["pytest>=8", "py-ecc>=8,<9", "fonttools>=4.50", "brotli>=1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not slow and not browser'"
+markers = [
+    "slow: long-horizon checks, excluded from `make test`; run with `pytest -m slow`",
+    "browser: tests that open the page in headless Chrome, excluded from `make test`; run with `make test-page`",
+]

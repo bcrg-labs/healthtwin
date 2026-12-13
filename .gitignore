@@ -1,0 +1,16 @@
+notes/
+cache/
+.env
+
+demo/
+
+site/
+site-real/
+
+.venv/
+.venv.nosync/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+.DS_Store

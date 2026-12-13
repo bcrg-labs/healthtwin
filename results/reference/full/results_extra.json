@@ -1,0 +1,71 @@
+{
+ "E1_tier_lag1_mimic|private": {
+  "by_365d": 0.0225,
+  "by_730d": 0.0475,
+  "by_1825d": 0.1625,
+  "median_day": null,
+  "n": 400
+ },
+ "E1_tier_lag1_mimic|public": {
+  "by_365d": 0.02,
+  "by_730d": 0.02,
+  "by_1825d": 0.02,
+  "median_day": null,
+  "n": 400
+ },
+ "E1_mean_abs_step_change": 40.1,
+ "E1_frac_days_nudged": 0.159,
+ "E1_control_honest|private": {
+  "by_365d": 0.01,
+  "by_730d": 0.015,
+  "by_1825d": 0.0175,
+  "median_day": null,
+  "n": 400
+ },
+ "E2_mean28_window": {
+  "K=35|D=0.5|matched": {
+   "by_365d": 0.08,
+   "by_730d": 0.175,
+   "by_1825d": 0.61,
+   "median_day": 1501,
+   "n": 400
+  },
+  "K=35|D=1.0|matched": {
+   "by_365d": 0.075,
+   "by_730d": 0.1475,
+   "by_1825d": 0.57,
+   "median_day": 1566,
+   "n": 400
+  },
+  "K=35|NULL|matched": {
+   "by_365d": 0.01,
+   "by_730d": 0.015,
+   "by_1825d": 0.02,
+   "median_day": null,
+   "n": 400
+  },
+  "K=120|D=0.5|matched": {
+   "by_365d": 0.135,
+   "by_730d": 0.4925,
+   "by_1825d": 0.96,
+   "median_day": 734,
+   "n": 400
+  },
+  "K=120|D=1.0|matched": {
+   "by_365d": 0.1975,
+   "by_730d": 0.665,
+   "by_1825d": 0.9975,
+   "median_day": 579,
+   "n": 400
+  },
+  "K=120|NULL|matched": {
+   "by_365d": 0.0,
+   "by_730d": 0.0025,
+   "by_1825d": 0.01,
+   "median_day": null,
+   "n": 400
+  }
+ },
+ "matched_irf_energy_within_35d_median": 1.0,
+ "runtime_s": 14.1
+}

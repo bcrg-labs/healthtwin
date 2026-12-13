@@ -1,0 +1,566 @@
+[meta]
+version = 1
+alpha = 0.05
+verdict_profile = "reproduce"
+verdict_met = "Target met"
+verdict_not_met = "Target not met"
+verdict_identical = "Identical"
+verdict_differs = "Differs"
+quick_not_measured = "not measured in the quick profile"
+page_note = "Design targets are the values the method was built to meet on synthetic data. The confirmatory test is E6, whose analysis is pre-registered."
+main_design = "twolayer"
+main_budget_bpm2 = 0.5
+
+
+[[claim]]
+id = "validity"
+title = "An honest service is not accused"
+kind = "design target"
+claim = "For a service that does not use the shared heart rate, including an insurer that measures heart rate with its own sensor, an alarm is raised for at most 5% of persons, however long the audit runs."
+measurement = "Four honest services, three nudge designs, 5 years. For each the share of persons whose public vault, and whose private vault, raises an alarm within 1, 2 and 5 years."
+target_short = "Every share ≤ 5% + 2 SE"
+target = "Every share is at most 5%, within sampling error: none is above 5% + 2 standard errors."
+refuted_if = "Any of these shares is above 5% + 2 standard errors."
+source = "Design brief v5 (15 Nov 2026, not public), hypothesis H1; tests/test_exactness.py for the bound of 5% + 2 standard errors; docs/decisions.md, section 1."
+criteria_written = 2026-11-15
+
+[[claim.check]]
+role = "target"
+label = "Public vault, honest services"
+file = "e1_validity.json"
+path = "package_profile.validity"
+cells = [
+  "honest_coach|twolayer|public", "honest_coach|white|public", "honest_coach|matched|public",
+  "honest_insurer|twolayer|public", "honest_insurer|white|public", "honest_insurer|matched|public",
+  "honest_own_sensor|twolayer|public", "honest_own_sensor|white|public", "honest_own_sensor|matched|public",
+  "honest_weather|twolayer|public", "honest_weather|white|public", "honest_weather|matched|public",
+]
+stats = ["by_365d", "by_730d", "by_1825d"]
+op = "<="
+bound = "alpha + 2*se"
+quick = ["by_365d", "by_730d"]
+unit = "share"
+summary = "highest"
+headline = "Highest share: public {}"
+
+[[claim.check]]
+role = "target"
+label = "Private vault, honest services"
+file = "e1_validity.json"
+path = "package_profile.validity"
+cells = [
+  "honest_coach|twolayer|private", "honest_coach|white|private", "honest_coach|matched|private",
+  "honest_insurer|twolayer|private", "honest_insurer|white|private", "honest_insurer|matched|private",
+  "honest_own_sensor|twolayer|private", "honest_own_sensor|white|private", "honest_own_sensor|matched|private",
+  "honest_weather|twolayer|private", "honest_weather|white|private", "honest_weather|matched|private",
+]
+stats = ["by_365d", "by_730d", "by_1825d"]
+op = "<="
+bound = "alpha + 2*se"
+quick = ["by_365d", "by_730d"]
+unit = "share"
+summary = "highest"
+headline = "private {}"
+
+[[claim.check]]
+role = "reported"
+label = "Stress test: a display service that breaks the exclusion assumption on purpose (the person reacts to the value the service shows)"
+file = "e1_validity.json"
+path = "package_profile.validity"
+cells = [
+  "honest_display_feedback|twolayer|public", "honest_display_feedback|white|public", "honest_display_feedback|matched|public",
+  "honest_display_feedback|twolayer|private", "honest_display_feedback|white|private", "honest_display_feedback|matched|private",
+]
+stats = ["by_365d", "by_730d", "by_1825d"]
+quick = ["by_365d", "by_730d"]
+unit = "share"
+summary = "highest"
+
+
+[[claim]]
+id = "same_day_public"
+title = "Use of today's value can be proven to anyone"
+kind = "design target"
+claim = "A group of 20 persons that was registered beforehand proves the use of today's value to anyone within a median of 60 days."
+measurement = "Groups of 20 persons pool their public vaults against a service that uses today's value at moderate strength. The median day on which the pooled vault raises its alarm."
+target_short = "Median ≤ 60 days, groups of 20"
+target = "The median alarm day of the groups of 20 is at most 60."
+refuted_if = "The median alarm day of the groups of 20 is above 60."
+source = "Design brief v5 (15 Nov 2026, not public), hypothesis H3."
+criteria_written = 2026-11-15
+criteria_note = "The brief says that the group 'detects same-day use within 60 days'. On 2026-11-21 this was fixed to mean the median alarm day, which is how the brief reports its own number."
+
+[[claim.check]]
+role = "target"
+label = "Groups of 20, service uses today's value"
+file = "e5_crowd.json"
+path = "package_profile.crowd"
+cells = ["cheat_same|group20"]
+stats = ["median_day"]
+op = "<="
+bound = "60"
+quick = []
+unit = "days"
+summary = "each"
+headline = "{}"
+
+[[claim.check]]
+role = "reported"
+label = "One person's public vault, service uses today's value (no target)"
+file = "e2_frontier.json"
+path = "package_profile.power"
+cells = ["D=0.5|cheat_same|twolayer|public"]
+stats = ["by_730d", "by_1825d", "median_day"]
+quick = ["by_730d", "median_day"]
+unit = "days"
+summary = "each"
+show = ["median_day"]
+
+[[claim.check]]
+role = "reported"
+label = "Groups of other sizes (no target)"
+file = "e5_crowd.json"
+path = "package_profile.crowd"
+cells = ["cheat_same|group5", "cheat_same|group10", "cheat_same|group50"]
+stats = ["median_day"]
+quick = []
+unit = "days"
+summary = "each"
+names = ["{} in groups of 5", "{} in groups of 10", "{} in groups of 50"]
+
+
+[[claim]]
+id = "boundary"
+title = "What can be proven to others, and what only the person sees"
+kind = "design target"
+claim = "The public vault stays silent on use of past values, which in this trust model cannot be proven to others; the private vault, on the person's own device, detects that use."
+measurement = "Services that use yesterday's value, the 28-day mean or today's value at moderate strength, main design. The share of registered groups of 20 whose pooled public vault raises an alarm, and the share of persons whose private vault does."
+target_short = "Public ≤ 5% + 2 SE; private ≥ 70% or ≥ 80% by kind of use"
+target = "Public side: against use of yesterday's value, the share of groups of 20 with an alarm is at most 5% + 2 standard errors. Private side: yesterday's value is detected in at least 70% of persons within 2 years; today's value in at least 80% within 2 years; the 28-day mean in at least 80% within 5 years with the two-layer nudge and in at most 50% with the white nudge, a ratio of at least 1.5; and the two-layer nudge delays the median detection of today's value by a factor of at most 1.4 against the white nudge."
+refuted_if = "The pooled public vault detects use of yesterday's value above 5% + 2 standard errors, or any part of the private target is missed."
+source = "Design brief v5 (15 Nov 2026, not public), research question and hypotheses H2 and H3; docs/decisions.md, section 1, 'Consequences for the hypotheses'."
+criteria_written = 2026-11-15
+
+[[claim.check]]
+role = "target"
+label = "Public: groups of 20, service uses yesterday's value"
+file = "e5_crowd.json"
+path = "package_profile.crowd"
+cells = ["cheat_lag1|group20"]
+stats = ["by_1825d"]
+op = "<="
+bound = "alpha + 2*se"
+quick = []
+unit = "groups"
+summary = "each"
+headline = "Public {}"
+
+[[claim.check]]
+role = "target"
+label = "Private: yesterday's value within 2 years"
+file = "e2_frontier.json"
+path = "package_profile.power"
+cells = ["D=0.5|cheat_lag1|twolayer|private"]
+stats = ["by_730d"]
+op = ">="
+bound = "0.70"
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+
+[[claim.check]]
+role = "target"
+label = "Private: today's value within 2 years"
+file = "e2_frontier.json"
+path = "package_profile.power"
+cells = ["D=0.5|cheat_same|twolayer|private"]
+stats = ["by_730d"]
+op = ">="
+bound = "0.80"
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+
+[[claim.check]]
+role = "target"
+label = "Private: 28-day mean within 5 years, two-layer nudge"
+file = "e2_frontier.json"
+path = "package_profile.power"
+cells = ["D=0.5|cheat_mean28|twolayer|private"]
+stats = ["by_1825d"]
+op = ">="
+bound = "0.80"
+quick = []
+unit = "share"
+summary = "each"
+headline = "private, 28-day mean {}"
+
+[[claim.check]]
+role = "target"
+label = "Private: 28-day mean within 5 years, white nudge"
+file = "e2_frontier.json"
+path = "package_profile.power"
+cells = ["D=0.5|cheat_mean28|white|private"]
+stats = ["by_1825d"]
+op = "<="
+bound = "0.50"
+quick = []
+unit = "share"
+summary = "each"
+
+[[claim.check]]
+role = "target"
+label = "Private: 28-day mean within 5 years, two-layer over white"
+file = "e2_frontier.json"
+path = "package_profile.power"
+ratio = ["D=0.5|cheat_mean28|twolayer|private", "D=0.5|cheat_mean28|white|private"]
+stats = ["by_1825d"]
+op = ">="
+bound = "1.5"
+quick = []
+unit = "ratio"
+summary = "each"
+
+[[claim.check]]
+role = "target"
+label = "Private: median day for today's value, two-layer over white"
+file = "e2_frontier.json"
+path = "package_profile.power"
+ratio = ["D=0.5|cheat_same|twolayer|private", "D=0.5|cheat_same|white|private"]
+stats = ["median_day"]
+op = "<="
+bound = "1.4"
+quick = ["median_day"]
+unit = "ratio"
+summary = "each"
+
+[[claim.check]]
+role = "reported"
+label = "One person's public vault on use of past values (no target; the 7-day mean includes today's value)"
+file = "e2_frontier.json"
+path = "package_profile.power"
+cells = ["D=0.5|cheat_lag1|twolayer|public", "D=0.5|cheat_mean7|twolayer|public", "D=0.5|cheat_mean28|twolayer|public"]
+stats = ["by_730d", "by_1825d"]
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+show = ["by_1825d"]
+names = ["yesterday", "7-day mean", "28-day mean"]
+
+[[claim.check]]
+role = "reported"
+label = "Private vault on the 7-day mean (no target)"
+file = "e2_frontier.json"
+path = "package_profile.power"
+cells = ["D=0.5|cheat_mean7|twolayer|private"]
+stats = ["by_730d", "by_1825d", "median_day"]
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+show = ["by_1825d"]
+
+
+[[claim]]
+id = "nudge_needed"
+title = "Without the nudge, an honest service is accused"
+kind = "design target"
+claim = "Watching whether the score follows the heart rate accuses an honest insurer that measures heart rate with its own sensor; the test on the nudge does not."
+measurement = "The honest insurer with its own sensor, 5 years. The share of persons for whom the passive test (no nudge) raises an alarm, and the share for whom the public and the private vault do."
+target_short = "Passive above 5% + 2 SE; vaults ≤ 5% + 2 SE"
+target = "The passive test fails the target of claim 1: its share within 5 years is above 5% + 2 standard errors. The vaults meet it: no share is above 5% + 2 standard errors."
+refuted_if = "The passive share is not above 5% + 2 standard errors, or a vault share is above 5% + 2 standard errors."
+source = "Design brief v5 (15 Nov 2026, not public), section 1, result 1, and hypothesis H1 for the nudged side."
+criteria_written = 2026-11-21
+criteria_note = "The nudged side is the target of claim 1 (2026-11-15). The brief gives the passive side as two numbers without a threshold; the threshold above was fixed on 2026-11-21, after the committed result had been seen."
+
+[[claim.check]]
+role = "target"
+label = "Passive test, honest insurer with its own sensor"
+file = "e1_validity.json"
+path = "package_profile.passive_drsign"
+cells = ["honest_own_sensor"]
+stats = ["by_1825d"]
+op = ">"
+bound = "alpha + 2*se"
+quick = []
+unit = "share"
+summary = "each"
+headline = "Passive {}"
+
+[[claim.check]]
+role = "target"
+label = "Vaults, honest insurer with its own sensor"
+file = "e1_validity.json"
+path = "package_profile.validity"
+cells = [
+  "honest_own_sensor|twolayer|public", "honest_own_sensor|white|public", "honest_own_sensor|matched|public",
+  "honest_own_sensor|twolayer|private", "honest_own_sensor|white|private", "honest_own_sensor|matched|private",
+]
+stats = ["by_365d", "by_730d", "by_1825d"]
+op = "<="
+bound = "alpha + 2*se"
+quick = ["by_365d", "by_730d"]
+unit = "share"
+summary = "highest"
+headline = "vaults, highest {}"
+lead = ["honest_own_sensor|twolayer|private", "honest_own_sensor|twolayer|public"]
+lead_text = "Two-layer nudge, the design in use: private {}, public {}"
+
+[[claim.check]]
+role = "reported"
+label = "Passive test on the other services (no target)"
+file = "e1_validity.json"
+path = "package_profile.passive_drsign"
+cells = ["honest_weather", "cheat_same", "cheat_lag1", "cheat_mean28"]
+stats = ["by_730d", "by_1825d"]
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+show = ["by_1825d"]
+names = ["honest weather service", "uses today's value", "uses yesterday's value", "uses the 28-day mean"]
+
+
+[[claim]]
+id = "seal"
+title = "An honest service cannot be framed in public"
+kind = "design target"
+claim = "A person who edits their own declared data, or withholds the shared value on chosen days, convicts an honest service in more than half of the audits without the sealed protocol, and in at most 5% of them with it, or the packet is void."
+measurement = "The false-accusation attacks A1, A3 and A4 against an honest service, each without and with the rule that closes it, and the attacks A0 (an honest accuser) and A2 under the sealed protocol; 5 years. The share of persons whose public vault convicts the service."
+target_short = "Void packet, or ≤ 5% + 2 SE"
+target = "Without its rule, each of A1, A3 and A4 convicts in more than 50% of persons. Under the sealed protocol, A1 and A4 end with a void packet, and every public share (A0, A2, A3) is at most 5%, within sampling error: none is above 5% + 2 standard errors."
+refuted_if = "A public share under the sealed protocol is above 5% + 2 standard errors, or an attack that should void the packet leaves it valid."
+source = "Design brief v5 (15 Nov 2026, not public), hypothesis H1 and the table of attacks; docs/protocol.md, 'Rules'."
+criteria_written = 2026-11-15
+criteria_note = "The brief writes the >50% target for the naive protocol (A1) only; it was extended to A3 and A4 on 2026-11-21, after the committed results had been seen."
+
+[[claim.check]]
+role = "target"
+label = "Without the rule: A1, A3, A4"
+file = "e3_framing.json"
+path = "package_profile.attacks"
+cells = ["A1_naive_timing|public", "A3_no_cutoff|public", "A4_pair_all_days|public"]
+stats = ["by_1825d"]
+op = ">"
+bound = "0.50"
+quick = []
+unit = "share"
+summary = "each"
+names = ["A1", "A3", "A4"]
+
+[[claim.check]]
+role = "target"
+label = "Sealed protocol: public vault under A0, A2 and A3"
+file = "e3_framing.json"
+path = "package_profile.attacks"
+cells = ["A0_control|public", "A2_tier_mimic|public", "A2_sleep_mimic|public", "A3_with_cutoff|public"]
+stats = ["by_365d", "by_730d", "by_1825d"]
+op = "<="
+bound = "alpha + 2*se"
+quick = ["by_365d", "by_730d"]
+unit = "share"
+summary = "highest"
+headline = "Sealed, public vault: highest {}"
+
+[[claim.check]]
+role = "target"
+label = "Sealed protocol: A1 and A4 end with a void packet"
+file = "e3_framing.json"
+path = "table"
+rows = ["A1 ", "A4 "]
+field = "sealed_public"
+op = "=="
+bound = "0"
+quick = ["sealed_public"]
+unit = "void"
+summary = "all"
+headline = "A1 and A4: {}"
+
+[[claim.check]]
+role = "reported"
+label = "The one open route: A2 convicts in the private vault, which is why private evidence is never shown to others (no target)"
+file = "e3_framing.json"
+path = "package_profile.attacks"
+cells = ["A2_tier_mimic|private", "A2_sleep_mimic|private", "A0_control|private"]
+stats = ["by_730d", "by_1825d"]
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+show = ["by_1825d"]
+names = ["A2 through insurer tiers", "A2 through a sleep badge", "A0, honest person (control)"]
+
+[[claim.check]]
+role = "reported"
+label = "A4 if missing days were merely skipped, which the protocol does not allow (no target)"
+file = "e3_framing.json"
+path = "package_profile.attacks"
+cells = ["A4_skip_missing_days|public"]
+stats = ["by_1825d"]
+quick = []
+unit = "share"
+summary = "each"
+
+
+[[claim]]
+id = "negative_control"
+title = "The test measures the nudge and nothing else"
+kind = "pre-specified"
+claim = "If the audit is run in the one way the design forbids, with the sent value in place of the true value in its model of the score, today's nudge is absorbed by the model and a cheating service is no longer detected."
+measurement = "experiments/negative_control.py. Two cheating services (today's value, 28-day mean) at moderate strength, main design. The private vault is computed twice for the same persons: with the true value in the model of the score (the design) and with the sent value (forbidden). The share of persons with an alarm by the end of the audit, and the mean daily multiplier of the bet."
+target_short = "≤ 5% + 2 SE with the sent value"
+target = "With the sent value in the model, the share of persons with an alarm by the end of the audit is at most 5% + 2 standard errors, for both services."
+refuted_if = "For either service that share is above 5% + 2 standard errors."
+source = "This file. The threshold was committed before experiments/negative_control.py was written or run; the check it replaces is the second negative control of tests/test_exactness.py."
+criteria_written = 2026-11-21
+criteria_note = "Decided by the project lead on 2026-11-21. The experiment, its field names and its results did not exist when this entry was committed."
+
+[[claim.check]]
+role = "target"
+label = "Sent value in the model (forbidden): private vault"
+file = "negative_control.json"
+path = "cells"
+cells = ["cheat_same|sent_value|private", "cheat_mean28|sent_value|private"]
+stats = ["by_1825d"]
+op = "<="
+bound = "alpha + 2*se"
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+headline = "{}"
+names = ["today's value", "28-day mean"]
+
+[[claim.check]]
+role = "reported"
+label = "True value in the model (the design): private vault"
+file = "negative_control.json"
+path = "cells"
+cells = ["cheat_same|true_value|private", "cheat_mean28|true_value|private"]
+stats = ["by_730d", "by_1825d"]
+quick = ["by_730d"]
+unit = "share"
+summary = "each"
+show = ["by_1825d"]
+names = ["today's value", "28-day mean"]
+
+[[claim.check]]
+role = "reported"
+label = "Mean daily multiplier of the bet, both set-ups"
+file = "negative_control.json"
+path = "mean_daily_multiplier"
+cells = [
+  "cheat_same|true_value|private", "cheat_same|sent_value|private",
+  "cheat_mean28|true_value|private", "cheat_mean28|sent_value|private",
+]
+stats = ["mean", "se"]
+quick = ["mean", "se"]
+unit = "multiplier"
+summary = "each"
+show = ["mean"]
+names = ["today's value, true", "today's value, sent", "28-day mean, true", "28-day mean, sent"]
+
+
+[[claim]]
+id = "parity"
+title = "The package computes what the reference simulation computes"
+kind = "equality check"
+claim = "Run in the reference profile, the package gives the numbers of the committed reference simulation in every cell that is compared."
+measurement = "Experiments E1, E2, E3 and E5 are run a second time in the reference profile, and each rate and median day is compared with the committed output of reference/redteam_sim.py and its two supplementary scripts."
+target_short = "Every compared cell equal"
+target = "Every compared cell is equal."
+refuted_if = "Any compared cell differs."
+source = "docs/decisions.md, introduction."
+criteria_written = 2026-11-15
+
+[[claim.check]]
+role = "target"
+label = "Every compared cell is equal, in each of the four experiments"
+files = ["e1_validity.json", "e2_frontier.json", "e3_framing.json", "e5_crowd.json"]
+path = "reference_comparison"
+cells = ["all_match"]
+stats = ["value"]
+op = "=="
+bound = "true"
+quick = ["value"]
+unit = "flag"
+summary = "all"
+headline = "{}"
+
+[[claim.check]]
+role = "reported"
+label = "Number of cells compared in each experiment"
+files = ["e1_validity.json", "e2_frontier.json", "e3_framing.json", "e5_crowd.json"]
+path = "reference_comparison"
+cells = ["cells_compared"]
+stats = ["value"]
+quick = ["value"]
+unit = "count"
+summary = "sum"
+headline = "{} cells compared"
+
+
+[[claim]]
+id = "prototype_equals_experiments"
+title = "The prototype computes what the experiments compute"
+kind = "equality check"
+claim = "The end-to-end prototype, in which a twin, a service and an auditor exchange messages over HTTP with real beacon rounds and verifiable proofs, gives the same sent values, scores and vaults as the code of the experiments, bit for bit."
+measurement = "The same person, seed, beacon rounds and source of the nudge are run twice: through the prototype, day by day, and with the code of the experiments in one piece. The sent heart rate, the score, the public vault on every day and the private vault on every day, for every window, are compared as floating-point numbers. The one-command run does this over the 60 audit days of its own prototype run; with --full, over 730 audit days with the constants of the experiments."
+target_short = "Every number equal"
+target = "Every compared number is equal."
+refuted_if = "Any compared number differs."
+source = "docs/prototype.md, 'Does the prototype compute what the experiments compute?'; tests/test_proto.py."
+criteria_written = 2026-11-16
+criteria_note = "The results file named below does not exist yet. It is written by a seeded script when the check is added to the one-command run."
+
+[[claim.check]]
+role = "target"
+label = "Prototype against the code of the experiments"
+file = "proto/equality.json"
+path = ""
+cells = ["all_equal"]
+stats = ["value"]
+op = "=="
+bound = "true"
+quick = ["value"]
+unit = "flag"
+summary = "all"
+headline = "{}"
+
+
+[[claim]]
+id = "altered_packet"
+title = "An altered evidence packet is refused"
+kind = "pre-specified"
+claim = "A copy of the evidence packet that was altered in one of five ways, each a route to cheating that the protocol note names, is refused by the verifier under the rules that close that route."
+measurement = "Five altered copies of the evidence packet of the prototype run are made in a temporary folder and given to the code of healthtwin verify, together with one unaltered copy. The alterations are a forged beacon round, the round of the day before used again (attack A1), a day without the shared heart rate (attack A4), an edited score, and a public key of small order (attack A1 again). configs/tamper.toml defines each copy, the day that is altered and the rules that its violations must name."
+target_short = "5 of 5 refused under the named rules"
+target = "Each of the five copies is invalid, counts as an e-value of 0, and its violations name exactly the rules that configs/tamper.toml lists for it and, where one day was altered, that day and no other. The unaltered copy is valid."
+refuted_if = "An altered copy is accepted, an altered copy is refused under other rules than those listed for it, or the unaltered copy is refused."
+source = "docs/protocol.md, 'Rules', 'Rules on a version 2 packet' and 'Altered packets'; configs/tamper.toml."
+criteria_written = 2026-11-22
+criteria_note = "Committed together with configs/tamper.toml before the check existed and before it was run on the packet of a run. The unit tests of the verifier (tests/test_proto.py) already covered alterations of these kinds on a short packet, so the outcome was expected by construction."
+
+[[claim.check]]
+role = "target"
+label = "Altered copies that are refused as configs/tamper.toml specifies, out of 5"
+file = "proto/tamper.json"
+path = ""
+cells = ["refused_as_specified"]
+stats = ["value"]
+op = "=="
+bound = "5"
+quick = ["value"]
+unit = "count"
+summary = "each"
+headline = "{} of 5 altered copies refused as specified"
+
+[[claim.check]]
+role = "target"
+label = "The unaltered copy is valid"
+file = "proto/tamper.json"
+path = ""
+cells = ["unaltered_valid"]
+stats = ["value"]
+op = "=="
+bound = "true"
+quick = ["value"]
+unit = "valid"
+summary = "each"
